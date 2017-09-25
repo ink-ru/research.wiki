@@ -4,5 +4,8 @@
 # Методология
 <span title="Our approach consists of four steps:">Our approach consists of four steps:</span>
 
+# См. также
+* [[Рекомендации по внедрению SSL и TLS]]
+
 # Источники
 Оригинал этой статьи на английском языке можно найти [тут](https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide)
