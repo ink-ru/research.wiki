@@ -1,2 +1,1 @@
-* [[Руководство по оценке SSL]]
-* [[Рекомендации по внедрению SSL и TLS]]
+<!-- translation george.a.wise@gmail.com -->
