@@ -1,4 +1,4 @@
-### Введение
+#### <span title="Version 2009o (8 May 2017)">Версия 2009o (8.03.2017)</span>
 <span title="The Secure Sockets Layer (SSL) protocol is a standard for encrypted network communication.">Протокол SSL  (сокращение от англ. Secure Sockets Layer) является стандартом шифрования данных для передачи по каналам связи.</span> <span title="We feel that there is surprisingly little attention paid to how SSL is configured, given its widespread usage.">Мы считаем, что удивительно мало внимания уделяется тому, как настраивается протокол SSL, учитывая его широкое использование.</span> <span title="SSL is relatively easy to use, but it does have its traps.">SSL относительно прост, но в процессе его использования можно наткнуться на "подводные камни".</span> <span title="This guide aims to establish a straightforward assessment methodology, allowing administrators to assess SSL server configuration confidently without the need to become SSL experts.">Это руководство направлено на создание простой методологии оценки, позволяющей администраторам уверенно оценивать качество конфигурирования SSL сервера без необходимости быть экспертами SSL.</span>
 
 ## Методология
@@ -118,6 +118,31 @@ The key exchange phase serves two functions. One is to perform authentication, a
 > **Note**
 >
 >For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole. Many servers that support DHE use DH parameters that provide 1024 bits of security. On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).
+
+### Cipher Strength
+
+To break a communication session, an attacker can attempt to break the symmetric cipher used for the bulk of the communication. A stronger cipher allows for stronger encryption and thus increases the effort needed to break it. Because a server can support ciphers of varying strengths, we arrived at a scoring system that penalizes the use of weak ciphers. To calculate the score for this category, we follow this algorithm:
+
+1. Start with the score of the strongest cipher.
+2. Add the score of the weakest cipher.
+3. Divide the total by 2.
+
+#### Table 5. Cipher strength rating guide
+
+|Cipher strength	|Score|
+|---|---|
+|0 bits (no encryption)	|0%|
+|< 128 bits (e.g., 40, 56)	|20%|
+|< 256 bits (e.g., 128, 168)	|80%|
+|>= 256 bits (e.g., 256)	|100%|
+
+## SSL Configuration Advice
+
+The configuration advice from the original document has been superseded by a standalone document with comprehensive coverage of this topic. You can download the SSL/TLS Deployment Best Practices document from the SSL Labs web site.
+
+<!-- ## Changes
+
+We are planning to release a completely new version of the rating guide in Q1 2017, building on what we have learned from the current version. In the meantime, we are making small revisions in order to react to the threats as they come and go. -->
 
 ***
 ***
