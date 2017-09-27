@@ -63,8 +63,37 @@ For these reasons, any of the following certificate issues immediately result in
 > 
 > Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it. Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare. Such issues can be considered on a case-by-case basis.
 
+## Scoring
 
+SSL is a complex hybrid protocol with support for many features across several phases of operation. To account for the complexity, we rate the configuration of an SSL server in three categories, as displayed in . We calculate the final score as a combination of the scores in the individual categories, as described in the “Methodology Overview” section.
 
+#### Table 2. Criteria categories
+
+|Category	|Score	|
+|---|---|
+|Protocol support	|30%|
+|Key exchange	|30%|
+|Cipher strength	|40%|
+
+The sections that follow explain the rating system for each of the categories.
+
+### Protocol Support
+
+First, we look at the protocols supported by an SSL server. For example, both SSL 2.0 and SSL 3.0 have known weaknesses. Because a server can support several protocols, we use the following algorithm to arrive to the final score:
+
+1. Start with the score of the best protocol.
+2. Add the score of the worst protocol.
+3. Divide the total by 2.
+
+#### Table 3. Protocol support rating guide
+
+Protocol	Score
+|---|---|
+|SSL 2.0	|0%|
+|SSL 3.0	|80%|
+|TLS 1.0	|90%|
+|TLS 1.1	|95%|
+|TLS 1.2	|100%|
 
 ***
 ***
