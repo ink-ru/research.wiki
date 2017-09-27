@@ -1,1 +1,1 @@
-Russion version of this article - [[Руководство-по-оценке-SSL]]
+Russion version of this article - [[Руководство по оценочному анализу серверов SSL]]
