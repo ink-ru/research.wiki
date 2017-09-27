@@ -1,7 +1,7 @@
-# Введение
+### Введение
 <span title="The Secure Sockets Layer (SSL) protocol is a standard for encrypted network communication.">Протокол SSL  (сокращение от англ. Secure Sockets Layer) является стандартом шифрования данных для передачи по каналам связи.</span> <span title="We feel that there is surprisingly little attention paid to how SSL is configured, given its widespread usage.">Мы считаем, что удивительно мало внимания уделяется тому, как настраивается протокол SSL, учитывая его широкое использование.</span> <span title="SSL is relatively easy to use, but it does have its traps.">SSL относительно прост, но в процессе его использования можно наткнуться на "подводные камни".</span> <span title="This guide aims to establish a straightforward assessment methodology, allowing administrators to assess SSL server configuration confidently without the need to become SSL experts.">Это руководство направлено на создание простой методологии оценки, позволяющей администраторам уверенно оценивать качество конфигурирования SSL сервера без необходимости быть экспертами SSL.</span>
 
-# Методология
+## Методология
 <span title="Our approach consists of four steps:">Наш подход заключается в выполнении следующих шагов:</span>
 
 * <span title="">We first look at a certificate to verify that it is valid and trusted.</span>
@@ -45,7 +45,7 @@ No. A non-trivial web site cannot be secure if it does not implement SSL, but SS
 
 The first version of this guide was written by Ivan Ristic, and subsequently enhanced by the contributions from the following individuals, listed in alphabetical order: Christian Bockermann, Christian Folini, Robert Hansen, Ofer Shezaf and Colin Watson.
 
-# Certificate Inspection
+## Certificate Inspection
 
 Server certificate is often the weakest point of an SSL server configuration. A certificate that is not trusted (i.e., is not ultimately signed by a well-known certificate authority) fails to prevent man-in-the-middle (MITM) attacks and renders SSL effectively useless. A certificate that is incorrect in some other way (e.g., a certificate that has expired) erodes trust and, in the long term, jeopardizes the security of the Internet as a whole.
 
@@ -71,9 +71,9 @@ For these reasons, any of the following certificate issues immediately result in
 
 
 
-# См. также
+## См. также
 * [[Рекомендации по внедрению SSL и TLS]]
 
-# Источники
+## Источники
 Оригинал этой статьи на английском языке можно найти [тут](https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide)
 ***
