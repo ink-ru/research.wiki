@@ -44,21 +44,34 @@
 
 ### <span title="What Should My Score Be?">Какой должна быть оценка?</span>
 
+<!--
 <span title="">We don’t know. In order to tell you whether you’ve configured your SSL server correctly, we would need to know what your site does.</span> <span title="">Because different web sites have different needs, it is not possible for us to choose any one configuration and say that it works for everyone.</span> <span title="">But we can do two things.</span> <span title="">First, we can give you some general configuration advice and tell you what you should never do.</span> <span title="">Second, we can give you some general guidance using examples of what other web sites do.</span> <span title="">If that’s what you are interested in, skip to the end of this document for more information.</span>
+-->
+Мы не знаем. Чтобы узнать, правильно ли настроен сервер SSL, нам нужно знать, что делает ваш сайт. Поскольку разные веб-сайты имеют разные потребности, мы не можем выбрать какую-либо одну конфигурацию и сказать, что она работает для всех. Но мы можем сделать две вещи. Во-первых, мы можем дать вам общий совет по настройке и рассказать вам, чего вы никогда не должны делать. Во-вторых, мы можем дать вам общее руководство, используя примеры того, что делают другие веб-сайты. Если это вас интересует, перейдите к концу этого документа для получения дополнительной информации.
 
-### <span title="">Is SSL Enough?</span>
+### <span title="Is SSL Enough?">Достаточно ли SSL?</span>
 
+<!--
 <span title="">No.</span> <span title="">A non-trivial web site cannot be secure if it does not implement SSL, but SSL is not enough.</span> <span title="">SSL deals with only one aspect of security, and that is the security of the communication channel between a web site and its users.</span> <span title="">SSL does not and cannot address a number of possible security issues that may exist on a web site.</span> <span title="">View SSL as a foundation on which to build, but the foundation alone is not enough.</span>
+-->
+Нет. Нетривиальный веб-сайт не может быть защищен, если он не реализует SSL, но одного SSL недостаточно. SSL имеет только один аспект безопасности, и это безопасность канала связи между веб-сайтом и его пользователями. SSL не позволяет и не может решить ряд возможных проблем безопасности, которые могут существовать на веб-сайте. Рассматривайте SSL в качестве фундамента, но только одного фундамента недостаточно.
 
-### <span title="">Acknowledgments</span>
+### <span title="">Слова благодарности</span>
 
+<!--
 <span title="">The first version of this guide was written by Ivan Ristic, and subsequently enhanced by the contributions from the following individuals, listed in alphabetical order: Christian Bockermann, Christian Folini, Robert Hansen, Ofer Shezaf and Colin Watson.</span>
+-->
+Первая версия этого руководства была написана Иваном Ристиком и впоследствии дополнена вкладами следующих лиц, перечисленных в алфавитном порядке: Кристиан Бокерманн, Кристиан Фолини, Роберт Хансен, Офер Шезаф и Колин Уотсон.
 
-## <span title="">Certificate Inspection</span>
+## <span title="Certificate Inspection">Проверка сертификатов</span>
 
+<!--
 <span title="">Server certificate is often the weakest point of an SSL server configuration.</span> <span title="">A certificate that is not trusted (i.e., is not ultimately signed by a well-known certificate authority) fails to prevent man-in-the-middle (MITM) attacks and renders SSL effectively useless.</span> <span title="">A certificate that is incorrect in some other way (e.g., a certificate that has expired) erodes trust and, in the long term, jeopardizes the security of the Internet as a whole.</span>
+-->
+Сертификат сервера часто является самой слабой точкой конфигурации SSL сервера. Сертификат, который не является доверенным (то есть, в конечном счете не подписан известным центром сертификации), не позволяет предотвратить атаки типа «человек-в-середине» (MITM) и делает SSL бесполезным. Сертификат, который стал некорректным каким-либо другим причинам (например, с истекшим сроком), подрывает доверие и в долгосрочной перспективе ставит под угрозу безопасность всего Интернета.
 
-<span title="">For these reasons, any of the following certificate issues immediately result in a zero score:</span>
+<span title="For these reasons, any of the following certificate issues immediately result in a zero score:">По этим причинам любая из следующих проблем немедленно приводит к нулевой оценке:</span>
+<!--
 * <span title="">Domain name mismatch</span>
 * <span title="">Certificate not yet valid</span>
 * <span title="">Certificate expired</span>
@@ -66,13 +79,24 @@
 * <span title="">Use of a certificate that is not trusted (unknown CA or some other validation error)</span>
 * <span title="">Use of a revoked certificate</span>
 * <span title="">Insecure certificate signature (MD2 or MD5)</span>
-* <span title="">Insecure key</span>
+* <span title="">Insecure key</span> -->
+* Несоответствие доменных имен
+* Сертификат еще не действителен
+* Истек срок действия сертификата
+* Использование самоподписанного сертификата
+* Использование сертификата, которому не доверяют (неизвестный CA или другая ошибка проверки)
+* Использование отозванного сертификата
+* Небезопасная подпись (метод шифрования) сертификата (MD2 или MD5)
+* Небезопасный ключ
 
-> <span title="">**Note**</span>
+> <span title="Note">**Замечание**</span>
 > 
+<!--
 > <span title="">Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it.</span> <span title="">Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare.</span> <span title="">Such issues can be considered on a case-by-case basis.</span>
+-->
+> Некоторые организации создают свои собственные (частные) сертификаты CA, что является полностью законным, если такие сертификаты CA распространяются безопасным образом (например, с помощью настройки браузеров) всем тем, кто в этом нуждается. Без доступа к таким сертификатам мы не сможем проверить, что сайт, который мы проверяем, имеет доверенный сертификат, но мы думаем, что такие сайты будут относительно редкими. Такие случаи можно рассматривать индивидуально.
 
-## <span title="">Scoring</span>
+## <span title="Scoring">Оценивание</span>
 
 <span title="">SSL is a complex hybrid protocol with support for many features across several phases of operation.</span> <span title="">To account for the complexity, we rate the configuration of an SSL server in three categories, as displayed in.</span> <span title="">We calculate the final score as a combination of the scores in the individual categories, as described in the “Methodology Overview” section.</span>
 
