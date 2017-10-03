@@ -206,7 +206,7 @@ SSL - это сложный гибридный протокол с поддер�
 <!--
 <span title="">The configuration advice from the original document has been superseded by a standalone document with comprehensive coverage of this topic.</span> <span title="">You can download the SSL/TLS Deployment Best Practices document from the SSL Labs web site.</span>
 -->
-Совет по конфигурации из оригинального документа был заменен отдельным документом с полным охватом этой темы. Вы можете загрузить документ "SSL/TLS Deployment Best Practices" с веб-сайта SSL Labs.
+Совет по конфигурации из оригинального документа был заменен отдельным документом с полным охватом этой темы. Вы можете ознакомиться с ним [[тут|Рекомендации по внедрению SSL и TLS]].
 
 <!-- ## Changes
 
