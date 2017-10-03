@@ -1,1 +1,2 @@
-[Переводчик](https://translate.google.com/#en/ru/)
+<!-- Перевод - george.a.wise@gmail.com -->
+Qualys, логотип Qualys и QualysGuard являются торговыми марками Qualys, Inc. Все остальные продукты или названия могут быть товарными знаками соответствующих компаний.
