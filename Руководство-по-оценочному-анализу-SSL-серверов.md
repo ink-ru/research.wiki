@@ -135,15 +135,23 @@ SSL - это сложный гибридный протокол с поддер�
 
 ### <span title="Key Exchange">Обмен ключами</span>
 
+<!--
 <span title="">The key exchange phase serves two functions.</span> <span title="">One is to perform authentication, allowing at least one party to verify the identity of the other party.</span> <span title="">The other is to ensure the safe generation and exchange of the secret keys that will be used during the remainder of the session.</span> <span title="">The weaknesses in the key exchange phase affect the session in two ways:</span>
+-->
+Фаза обмена ключами выполняет две функции. Одна из них - выполнить аутентификацию, позволяющую хотя бы одной стороне проверить личность другой стороны. Другая цель - обеспечить безопасное генерирование и обмен секретными ключами, которые будут использоваться в течение оставшейся части сеанса. Уязвимости на этапе обмена ключами влияют на сессию двумя способами:
 
+<!--
 * <span title="">Key exchange without authentication allows an active attacker to perform a MITM attack, gaining access to the complete communication channel.</span>
 * <span title="">Most servers also rely on public cryptography for the key exchange.</span> <span title="">Thus, the stronger the server’s private key, the more difficult it is to break the key exchange phase.</span> <span title="">A weak key, or an exchange procedure that uses only a part of the key (the so-called exportable key exchanges), can result in a weak key exchange phase that makes the per-session secret keys easier to compromise.</span> <span title="">Some servers use key exchange mechanisms that do not depend on the private key (the key is still used for authentication).</span> <span title="">Two popular algorithms are the ephemeral Diffie-Hellman key exchange (DHE) and its Elliptic Crypto variation ECDHE.</span> <span title="">If a separate key exchange mechanism is used, the overall strength will depend on its strength and the strength of the private key.</span>
+-->
+* Обмен ключами без аутентификации позволяет активному злоумышленнику выполнить атаку MITM, получая доступ к полному каналу связи.
+* Большинство серверов также полагаются на общедоступную криптографию для обмена ключами. Поэтому, чем сильнее секретный ключ сервера, тем труднее взломать соединение в фазе обмена ключами. Слабый ключ или процедура обмена, которая использует только часть ключа (так называемые экспортные обмены ключами), может привести к ослаблению защиты на этапе обмена ключами, что облегчит компрометацию секретных ключей сессии. На некоторых серверах используются механизмы обмена ключами, которые не зависят от частного ключа (ключ все еще используется для аутентификации). Двумя популярными алгоритмами являются эфемерный алгоритм обмена ключами Диффи-Хеллмана (DHE) и его эллиптическая криптографическая вариация ECDHE. Если используется отдельный механизм обмена ключами, общая стойкость будет зависеть от его стойкости механизма и самого закрытого ключа.
 
-#### <span title="">Table 4. Key exchange rating guide</span>
+#### <span title="Table 4. Key exchange rating guide">Таблица 4. Оценивание безопасности процесса обмена ключами</span>
 
-|<span title="">Key exchange aspect</span>	|<span title="">Score</span>|
+|<span title="Key exchange aspect">Аспект обмена ключами</span>	|<span title="Score">Оценка</span>|
 |---|---|
+<!--
 |<span title="">Weak key (Debian OpenSSL flaw)</span>	|0%|
 |<span title="">Anonymous key exchange (no authentication)</span>	|0%|
 |<span title="">Key or DH parameter strength < 512 bits</span>	|20%|
@@ -151,13 +159,23 @@ SSL - это сложный гибридный протокол с поддер�
 |<span title="">Key or DH parameter strength < 1024 bits (e.g., 512)</span>	|40%|
 |<span title="">Key or DH parameter strength < 2048 bits (e.g., 1024)</span>	|80%|
 |<span title="">Key or DH parameter strength < 4096 bits (e.g., 2048)</span>	|90%|
-|<span title="">Key or DH parameter strength >= 4096 bits (e.g., 4096)</span>	|100%|
+|<span title="">Key or DH parameter strength >= 4096 bits (e.g., 4096)</span>	|100%|-->
+|Слабый ключ (уязвимый Debian OpenSSL)	|0%|
+|Анонимный обмен ключами (без аутентификации)	|0%|
+|Сила ключа или DH параметра <512 бит	|20%|
+|Экспортируемый обмен ключами (ограниченный до 512 бит)	|40%|
+|Сила ключа или DH параметра <1024 бит (например, 512)	|40%|
+|Сила ключа или DH параметра <2048 бит (например, 1024)	|80%|
+|Сила ключа или DH параметра <4096 бит (например, 2048)	|90%|
+|Сила ключа или DH параметра > = 4096 бит (например, 4096)	|100%|
 
-> <span title="">**Note**</span>
+> <span title="Note">**Замечание**</span>
 >
-><span title="">For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole.</span> <span title="">Many servers that support DHE use DH parameters that provide 1024 bits of security.</span> <span title="">On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).</span>
+<!--
+><span title="">For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole.</span> <span title="">Many servers that support DHE use DH parameters that provide 1024 bits of security.</span> <span title="">On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).</span> -->
+> Для конфигураций, которые полагаются на обмен ключами DHE или ECDHE, сила DH параметров учитывается при определении защищенности фазы рукопожатия в целом. Многие серверы, поддерживающие DHE, используют параметры DH с 1024 битным ключом шифрования. На таких серверах защищенность фазы обмена ключами никогда не будет превышать 1024 бит, даже если закрытый ключ сильнее (обычно 2048 бит).
 
-### <span title="">Cipher Strength</span>
+### <span title="Cipher Strength">Криптостойкость шифра</span>
 
 <span title="">To break a communication session, an attacker can attempt to break the symmetric cipher used for the bulk of the communication.</span> <span title="">A stronger cipher allows for stronger encryption and thus increases the effort needed to break it.</span> <span title="">Because a server can support ciphers of varying strengths, we arrived at a scoring system that penalizes the use of weak ciphers.</span> <span title="">To calculate the score for this category, we follow this algorithm:</span>
 
