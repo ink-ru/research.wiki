@@ -16,78 +16,78 @@
 #### <span title="">Table 1. Letter grade translation</span>
 | <span title="">Numerical Score</span> | <span title="">Grade</span>  |
 |---|---|
-|score >= 80	|A|
-|score >= 65	|B|
-|score >= 50	|C|
-|score >= 35	|D|
-|score >= 20	|E|
-|score < 20	|F|
+|оценка >= 80	|A|
+|оценка >= 65	|B|
+|оценка >= 50	|C|
+|оценка >= 35	|D|
+|оценка >= 20	|E|
+|оценка < 20	|F|
 
 <span title="">Our methodology was initially designed to be simple and straightforward, but has, unfortunately, gotten more complicated over time. This document has not been fully updated to reflect the changes. In the next major version, we will start afresh, aiming to go back to the original simplicity.</span>
 
-### What This Guide Does Not Cover
+### <span title="">What This Guide Does Not Cover</span>
 
-Our immediate goal is to focus on those configuration problems whose presence can be determined remotely and without manual assessment. It is only a fully automated approach that makes it possible to perform a large-scale assessment of SSL configuration practices. Our aim is to scan all SSL servers on the public Internet. In focusing on automation, we have decided not to look for certain problems. We will list those problems in this guide, and hopefully find ways to enhance our automation to include them in a future version of this guide. Some of those problems are listed here:
+<span title="">Our immediate goal is to focus on those configuration problems whose presence can be determined remotely and without manual assessment.</span> <span title="">It is only a fully automated approach that makes it possible to perform a large-scale assessment of SSL configuration practices.</span> <span title="">Our aim is to scan all SSL servers on the public Internet.</span> <span title="">In focusing on automation, we have decided not to look for certain problems.</span> <span title="">We will list those problems in this guide, and hopefully find ways to enhance our automation to include them in a future version of this guide.</span> <span title="">Some of those problems are listed here:</span>
 
-**Certificate quality** Three certificate types are currently in use: domain-validated, organization-validated and extended-validation (EV) certificates. This guide requires a certificate to be correct, but does not go beyond this basic requirement. The domain-validated and organization-validated certificates are generally treated in the same way by the current generation of browser software, and thus offer similar assurance to users. EV certificates are treated significantly better and, generally, they are recommended for high-value web sites. Without a reliable way to determine the purpose of a web site, however, there is little that this guide can do to assess whether a certificate used on an arbitrary site is suitable for the purpose of the site.
+<span title="">**Certificate quality**</span> <span title="">Three certificate types are currently in use: domain-validated, organization-validated and extended-validation (EV) certificates.</span> <span title="">This guide requires a certificate to be correct, but does not go beyond this basic requirement.</span> <span title="">The domain-validated and organization-validated certificates are generally treated in the same way by the current generation of browser software, and thus offer similar assurance to users.</span> <span title="">EV certificates are treated significantly better and, generally, they are recommended for high-value web sites.</span> <span title="">Without a reliable way to determine the purpose of a web site, however, there is little that this guide can do to assess whether a certificate used on an arbitrary site is suitable for the purpose of the site.</span>
 
-**Session hijacking issues in web applications** There are several ways in which web applications can subvert SSL and make it less effective. For example, session cookies that are not marked as secure can be retrieved by a determined attacker, leading to session hijacking and thus application compromise. Such problems are not the fault of SSL, but they do affect its practical applications nevertheless. Detecting web application–specific problems is non-trivial to perform in an automated fashion, and this version of the guide does not attempt to do it. We leave this problem for the consideration in the future. In the meantime, to remove any doubt that might exist about the seriousness of the above-mentioned issues, we will state that any application that incorrectly implements session token propagation should be awarded a zero score.
+<span title="">**Session hijacking issues in web applications**</span> <span title="">There are several ways in which web applications can subvert SSL and make it less effective.</span> <span title="">For example, session cookies that are not marked as secure can be retrieved by a determined attacker, leading to session hijacking and thus application compromise.</span> <span title="">Such problems are not the fault of SSL, but they do affect its practical applications nevertheless.</span> <span title="">Detecting web application–specific problems is non-trivial to perform in an automated fashion, and this version of the guide does not attempt to do it.</span> <span title="">We leave this problem for the consideration in the future.</span> <span title="">In the meantime, to remove any doubt that might exist about the seriousness of the above-mentioned issues, we will state that any application that incorrectly implements session token propagation should be awarded a zero score.</span>
 
-### What Should My Score Be?
+### <span title="">What Should My Score Be?</span>
 
-We don’t know. In order to tell you whether you’ve configured your SSL server correctly, we would need to know what your site does. Because different web sites have different needs, it is not possible for us to choose any one configuration and say that it works for everyone. But we can do two things. First, we can give you some general configuration advice and tell you what you should never do. Second, we can give you some general guidance using examples of what other web sites do. If that’s what you are interested in, skip to the end of this document for more information.
+<span title="">We don’t know. In order to tell you whether you’ve configured your SSL server correctly, we would need to know what your site does.</span> <span title="">Because different web sites have different needs, it is not possible for us to choose any one configuration and say that it works for everyone.</span> <span title="">But we can do two things.</span> <span title="">First, we can give you some general configuration advice and tell you what you should never do.</span> <span title="">Second, we can give you some general guidance using examples of what other web sites do.</span> <span title="">If that’s what you are interested in, skip to the end of this document for more information.</span>
 
-### Is SSL Enough?
+### <span title="">Is SSL Enough?</span>
 
-No. A non-trivial web site cannot be secure if it does not implement SSL, but SSL is not enough. SSL deals with only one aspect of security, and that is the security of the communication channel between a web site and its users. SSL does not and cannot address a number of possible security issues that may exist on a web site. View SSL as a foundation on which to build, but the foundation alone is not enough.
+<span title="">No.</span> <span title="">A non-trivial web site cannot be secure if it does not implement SSL, but SSL is not enough.</span> <span title="">SSL deals with only one aspect of security, and that is the security of the communication channel between a web site and its users.</span> <span title="">SSL does not and cannot address a number of possible security issues that may exist on a web site.</span> <span title="">View SSL as a foundation on which to build, but the foundation alone is not enough.</span>
 
-### Acknowledgments
+### <span title="">Acknowledgments</span>
 
-The first version of this guide was written by Ivan Ristic, and subsequently enhanced by the contributions from the following individuals, listed in alphabetical order: Christian Bockermann, Christian Folini, Robert Hansen, Ofer Shezaf and Colin Watson.
+<span title="">The first version of this guide was written by Ivan Ristic, and subsequently enhanced by the contributions from the following individuals, listed in alphabetical order: Christian Bockermann, Christian Folini, Robert Hansen, Ofer Shezaf and Colin Watson.</span>
 
-## Certificate Inspection
+## <span title="">Certificate Inspection</span>
 
-Server certificate is often the weakest point of an SSL server configuration. A certificate that is not trusted (i.e., is not ultimately signed by a well-known certificate authority) fails to prevent man-in-the-middle (MITM) attacks and renders SSL effectively useless. A certificate that is incorrect in some other way (e.g., a certificate that has expired) erodes trust and, in the long term, jeopardizes the security of the Internet as a whole.
+<span title="">Server certificate is often the weakest point of an SSL server configuration.</span> <span title="">A certificate that is not trusted (i.e., is not ultimately signed by a well-known certificate authority) fails to prevent man-in-the-middle (MITM) attacks and renders SSL effectively useless.</span> <span title="">A certificate that is incorrect in some other way (e.g., a certificate that has expired) erodes trust and, in the long term, jeopardizes the security of the Internet as a whole.</span>
 
-For these reasons, any of the following certificate issues immediately result in a zero score:
-* Domain name mismatch
-* Certificate not yet valid
-* Certificate expired
-* Use of a self-signed certificate
-* Use of a certificate that is not trusted (unknown CA or some other validation error)
-* Use of a revoked certificate
-* Insecure certificate signature (MD2 or MD5)
-* Insecure key
+<span title="">For these reasons, any of the following certificate issues immediately result in a zero score:</span>
+* <span title="">Domain name mismatch</span>
+* <span title="">Certificate not yet valid</span>
+* <span title="">Certificate expired</span>
+* <span title="">Use of a self-signed certificate</span>
+* <span title="">Use of a certificate that is not trusted (unknown CA or some other validation error)</span>
+* <span title="">Use of a revoked certificate</span>
+* <span title="">Insecure certificate signature (MD2 or MD5)</span>
+* <span title="">Insecure key</span>
 
-> **Note**
+> <span title="">**Note**</span>
 > 
-> Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it. Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare. Such issues can be considered on a case-by-case basis.
+> <span title="">Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it.</span> <span title="">Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare.</span> <span title="">Such issues can be considered on a case-by-case basis.</span>
 
-## Scoring
+## <span title="">Scoring</span>
 
-SSL is a complex hybrid protocol with support for many features across several phases of operation. To account for the complexity, we rate the configuration of an SSL server in three categories, as displayed in . We calculate the final score as a combination of the scores in the individual categories, as described in the “Methodology Overview” section.
+<span title="">SSL is a complex hybrid protocol with support for many features across several phases of operation.</span> <span title="">To account for the complexity, we rate the configuration of an SSL server in three categories, as displayed in.</span> <span title="">We calculate the final score as a combination of the scores in the individual categories, as described in the “Methodology Overview” section.</span>
 
-#### Table 2. Criteria categories
+#### <span title="">Table 2. Criteria categories</span>
 
-|Category	|Score	|
+|<span title="">Category</span>	|<span title="">Score</span>	|
 |---|---|
-|Protocol support	|30%|
-|Key exchange	|30%|
-|Cipher strength	|40%|
+|<span title="">Protocol support</span>	|30%|
+|<span title="">Key exchange</span>	|30%|
+|<span title="">Cipher strength</span>	|40%|
 
-The sections that follow explain the rating system for each of the categories.
+<span title="">The sections that follow explain the rating system for each of the categories.</span>
 
-### Protocol Support
+### <span title="">Protocol Support</span>
 
-First, we look at the protocols supported by an SSL server. For example, both SSL 2.0 and SSL 3.0 have known weaknesses. Because a server can support several protocols, we use the following algorithm to arrive to the final score:
+<span title="">First, we look at the protocols supported by an SSL server.</span> <span title="">For example, both SSL 2.0 and SSL 3.0 have known weaknesses.</span> <span title="">Because a server can support several protocols, we use the following algorithm to arrive to the final score:</span>
 
-1. Start with the score of the best protocol.
-2. Add the score of the worst protocol.
-3. Divide the total by 2.
+1. <span title="">Start with the score of the best protocol.</span>
+2. <span title="">Add the score of the worst protocol.</span>
+3. <span title="">Divide the total by 2.</span>
 
-#### Table 3. Protocol support rating guide
+#### <span title="">Table 3. Protocol support rating guide</span>
 
-|Protocol	|Score|
+|<span title="">Protocol</span>	|<span title="">Score</span>|
 |---|---|
 |SSL 2.0	|0%|
 |SSL 3.0	|80%|
@@ -95,50 +95,50 @@ First, we look at the protocols supported by an SSL server. For example, both SS
 |TLS 1.1	|95%|
 |TLS 1.2	|100%|
 
-### Key Exchange
+### <span title="">Key Exchange</span>
 
-The key exchange phase serves two functions. One is to perform authentication, allowing at least one party to verify the identity of the other party. The other is to ensure the safe generation and exchange of the secret keys that will be used during the remainder of the session. The weaknesses in the key exchange phase affect the session in two ways:
+<span title="">The key exchange phase serves two functions.</span> <span title="">One is to perform authentication, allowing at least one party to verify the identity of the other party.</span> <span title="">The other is to ensure the safe generation and exchange of the secret keys that will be used during the remainder of the session.</span> <span title="">The weaknesses in the key exchange phase affect the session in two ways:</span>
 
-* Key exchange without authentication allows an active attacker to perform a MITM attack, gaining access to the complete communication channel.
-* Most servers also rely on public cryptography for the key exchange. Thus. the stronger the server’s private key, the more difficult it is to break the key exchange phase. A weak key, or an exchange procedure that uses only a part of the key (the so-called exportable key exchanges), can result in a weak key exchange phase that makes the per-session secret keys easier to compromise. Some servers use key exchange mechanisms that do not depend on the private key (the key is still used for authentication). Two popular algorithms are the ephemeral Diffie-Hellman key exchange (DHE) and its Elliptic Crypto variation ECDHE. If a separate key exchange mechanism is used, the overall strength will depend on its strength and the strength of the private key.
+* <span title="">Key exchange without authentication allows an active attacker to perform a MITM attack, gaining access to the complete communication channel.</span>
+* <span title="">Most servers also rely on public cryptography for the key exchange.</span> <span title="">Thus, the stronger the server’s private key, the more difficult it is to break the key exchange phase.</span> <span title="">A weak key, or an exchange procedure that uses only a part of the key (the so-called exportable key exchanges), can result in a weak key exchange phase that makes the per-session secret keys easier to compromise.</span> <span title="">Some servers use key exchange mechanisms that do not depend on the private key (the key is still used for authentication).</span> <span title="">Two popular algorithms are the ephemeral Diffie-Hellman key exchange (DHE) and its Elliptic Crypto variation ECDHE.</span> <span title="">If a separate key exchange mechanism is used, the overall strength will depend on its strength and the strength of the private key.</span>
 
-#### Table 4. Key exchange rating guide
+#### <span title="">Table 4. Key exchange rating guide</span>
 
-|Key exchange aspect	|Score|
+|<span title="">Key exchange aspect</span>	|<span title="">Score</span>|
 |---|---|
-|Weak key (Debian OpenSSL flaw)	|0%|
-|Anonymous key exchange (no authentication)	|0%|
-|Key or DH parameter strength < 512 bits	|20%|
-|Exportable key exchange (limited to 512 bits)	|40%|
-|Key or DH parameter strength < 1024 bits (e.g., 512)	|40%|
-|Key or DH parameter strength < 2048 bits (e.g., 1024)	|80%|
-|Key or DH parameter strength < 4096 bits (e.g., 2048)	|90%|
-|Key or DH parameter strength >= 4096 bits (e.g., 4096)	|100%|
+|<span title="">Weak key (Debian OpenSSL flaw)</span>	|0%|
+|<span title="">Anonymous key exchange (no authentication)</span>	|0%|
+|<span title="">Key or DH parameter strength < 512 bits</span>	|20%|
+|<span title="">Exportable key exchange (limited to 512 bits)</span>	|40%|
+|<span title="">Key or DH parameter strength < 1024 bits (e.g., 512)</span>	|40%|
+|<span title="">Key or DH parameter strength < 2048 bits (e.g., 1024)</span>	|80%|
+|<span title="">Key or DH parameter strength < 4096 bits (e.g., 2048)</span>	|90%|
+|<span title="">Key or DH parameter strength >= 4096 bits (e.g., 4096)</span>	|100%|
 
-> **Note**
+> <span title="">**Note**</span>
 >
->For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole. Many servers that support DHE use DH parameters that provide 1024 bits of security. On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).
+><span title="">For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole.</span> <span title="">Many servers that support DHE use DH parameters that provide 1024 bits of security.</span> <span title="">On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).</span>
 
-### Cipher Strength
+### <span title="">Cipher Strength</span>
 
-To break a communication session, an attacker can attempt to break the symmetric cipher used for the bulk of the communication. A stronger cipher allows for stronger encryption and thus increases the effort needed to break it. Because a server can support ciphers of varying strengths, we arrived at a scoring system that penalizes the use of weak ciphers. To calculate the score for this category, we follow this algorithm:
+<span title="">To break a communication session, an attacker can attempt to break the symmetric cipher used for the bulk of the communication.</span> <span title="">A stronger cipher allows for stronger encryption and thus increases the effort needed to break it.</span> <span title="">Because a server can support ciphers of varying strengths, we arrived at a scoring system that penalizes the use of weak ciphers.</span> <span title="">To calculate the score for this category, we follow this algorithm:</span>
 
-1. Start with the score of the strongest cipher.
-2. Add the score of the weakest cipher.
-3. Divide the total by 2.
+1. <span title="">Start with the score of the strongest cipher.</span>
+2. <span title="">Add the score of the weakest cipher.</span>
+3. <span title="">Divide the total by 2.</span>
 
-#### Table 5. Cipher strength rating guide
+#### <span title="">Table 5. Cipher strength rating guide</span>
 
-|Cipher strength	|Score|
+|<span title="">Cipher strength</span>	|<span title="">Score</span>|
 |---|---|
 |0 bits (no encryption)	|0%|
 |< 128 bits (e.g., 40, 56)	|20%|
 |< 256 bits (e.g., 128, 168)	|80%|
 |>= 256 bits (e.g., 256)	|100%|
 
-## SSL Configuration Advice
+## <span title="">SSL Configuration Advice</span>
 
-The configuration advice from the original document has been superseded by a standalone document with comprehensive coverage of this topic. You can download the SSL/TLS Deployment Best Practices document from the SSL Labs web site.
+<span title="">The configuration advice from the original document has been superseded by a standalone document with comprehensive coverage of this topic.</span> <span title="">You can download the SSL/TLS Deployment Best Practices document from the SSL Labs web site.</span>
 
 <!-- ## Changes
 
@@ -232,24 +232,21 @@ Changes to the grading criteria:
 * WoSign/StartCom certificates distrusted, will get 'T' grade.
 -->
 
-## About SSL
+## <span title="">About SSL</span>
 
-The Secure Sockets Layer (SSL) protocol is a standard for encrypted network communication. It was conceived at Netscape in 1994; version 2.0 was the first public release. SSL was later upgraded to 3.0, and, with further minor improvements, standardized under the name TLS (Transport Layer Security). TLS v1.2, the most recent version, is defined by RFC 5246.
+<span title="">The Secure Sockets Layer (SSL) protocol is a standard for encrypted network communication.</span> <span title="">It was conceived at Netscape in 1994; version 2.0 was the first public release.</span> <span title="">SSL was later upgraded to 3.0, and, with further minor improvements, standardized under the name TLS (Transport Layer Security).</span> <span title="">TLS v1.2, the most recent version, is defined by RFC 5246.</span>
 
-## About SSL Labs
+## <span title="">About SSL Labs</span>
 
-SSL Labs is Qualys’s research effort to understand SSL/TLS and PKI as well as to provide tools and documentation to assist with assessment and configuration. Since 2009, when SSL Labs was launched, hundreds of thousands of assessments have been performed using the free online assessment tool. Other projects run by SSL Labs include periodic Internet-wide surveys of SSL configuration and SSL Pulse, a monthly scan of about 170,000 most popular SSL-enabled web sites in the world.
+<span title="">SSL Labs is Qualys’s research effort to understand SSL/TLS and PKI as well as to provide tools and documentation to assist with assessment and configuration.</span> <span title="">Since 2009, when SSL Labs was launched, hundreds of thousands of assessments have been performed using the free online assessment tool.</span> <span title="">Other projects run by SSL Labs include periodic Internet-wide surveys of SSL configuration and SSL Pulse, a monthly scan of about 170,000 most popular SSL-enabled web sites in the world.</span>
 
-## About Qualys
+## <span title="">About Qualys</span>
 
-Qualys, Inc. (NASDAQ: QLYS) is a pioneer and leading provider of cloud-based security and compliance solutions with over 9,300 customers in more than 100 countries, including a majority of each of the Forbes Global 100 and Fortune 100. The Qualys Cloud Platform and integrated suite of solutions help organizations simplify security operations and lower the cost of compliance by delivering critical security intelligence on demand and automating the full spectrum of auditing, compliance and protection for IT systems and web applications. Founded in 1999, Qualys has established strategic partnerships with leading managed service providers and consulting organizations including Accenture, BT, Cognizant Technology Solutions, Deutsche Telekom, Fujitsu, HCL, HP Enterprise, IBM, Infosys, NTT, Optiv, SecureWorks, Tata Communications, Verizon and Wipro. The company is also a founding member of the Cloud Security Alliance (CSA). For more information, please visit [www.qualys.com](http://www.qualys.com/).
+<span title="">Qualys, Inc. (NASDAQ: QLYS) is a pioneer and leading provider of cloud-based security and compliance solutions with over 9,300 customers in more than 100 countries, including a majority of each of the Forbes Global 100 and Fortune 100.</span> <span title="">The Qualys Cloud Platform and integrated suite of solutions help organizations simplify security operations and lower the cost of compliance by delivering critical security intelligence on demand and automating the full spectrum of auditing, compliance and protection for IT systems and web applications.</span> <span title="">Founded in 1999, Qualys has established strategic partnerships with leading managed service providers and consulting organizations including Accenture, BT, Cognizant Technology Solutions, Deutsche Telekom, Fujitsu, HCL, HP Enterprise, IBM, Infosys, NTT, Optiv, SecureWorks, Tata Communications, Verizon and Wipro.</span> <span title="">The company is also a founding member of the Cloud Security Alliance (CSA).</span> <span title="">For more information, please visit [www.qualys.com](http://www.qualys.com/).</span>
 
-Qualys, the Qualys logo and QualysGuard are proprietary trademarks of Qualys, Inc. All other products or names may be trademarks of their respective companies.
+<span title="">Qualys, the Qualys logo and QualysGuard are proprietary trademarks of Qualys, Inc.<span title=""> <span title="">All other products or names may be trademarks of their respective companies.</span>
 
 ***
-***
-
-
 
 ## См. также
 * [[Рекомендации по внедрению SSL и TLS]]
