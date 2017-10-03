@@ -13,8 +13,8 @@
 * <span title="We then apply a series of rules (documented in the Changes section) to handle some aspects of server configuration that cannot be expressed via numerical scoring.">Затем мы применяем ряд правил (описанных в разделе «Изменения») для обработки некоторых аспектов конфигурации сервера, которые не могут быть выражены в численном виде.</span> <span title="Most rules will reduce the grade (to A-, B, C, D, E, or F) if they encounter an unwanted feature.">Большинство правил уменьшают оценку на один пункт (до A-, B, C, D, E или F), если они выявляют негативное свойство.</span> <span title="Some rules will increase the grade (to A+), to reward exceptional configurations.">Некоторые правила могут повысить оценку на один пункт (например до A+), чтобы отметить экстраординарные конфигурации.</span>
 * <span title="In certain situations we avoid the standard A-F grades if we think we've encountered a situation that's out of scope.">В определенных случаях мы избегаем стандартных оценок A-F, если мы думаем, что мы столкнулись с необычной ситуацией.</span> <span title="That's the case with the M grade (certificate name mismatch) and the T grade (site certificate is not trusted).">К таким таким случаям можно отнести оценку "M" (несоответствие имени сертификата) и оценку "T" (сертификат сайта не доверен).</span> <span title="When there is no certificate trust, the actual security grade doesn't matter because active network attackers can subvert connection security.">Когда нет доверия к сертификату, фактический уровень безопасности не имеет значения, так как хакеры могут взломать защиту такого соединения.</span>
 
-#### <span title="">Table 1. Letter grade translation</span>
-| <span title="">Numerical Score</span> | <span title="">Grade</span>  |
+#### <span title="Table 1. Letter grade translation">Таблица 1. Соответствие литеральных оценок</span>
+| <span title="Numerical Score">Численный результат</span> | <span title="Grade">Грейд</span>  |
 |---|---|
 |оценка >= 80	|A|
 |оценка >= 65	|B|
@@ -23,7 +23,7 @@
 |оценка >= 20	|E|
 |оценка < 20	|F|
 
-<span title="">Our methodology was initially designed to be simple and straightforward, but has, unfortunately, gotten more complicated over time. This document has not been fully updated to reflect the changes. In the next major version, we will start afresh, aiming to go back to the original simplicity.</span>
+<span title="Our methodology was initially designed to be simple and straightforward, but has, unfortunately, gotten more complicated over time.">Первоначально наша методология была простой и лаконичной, но, к сожалению, со временем усложнилась.</span> <span title="">This document has not been fully updated to reflect the changes.</span> <span title="">In the next major version, we will start afresh, aiming to go back to the original simplicity.</span>
 
 ### <span title="">What This Guide Does Not Cover</span>
 
