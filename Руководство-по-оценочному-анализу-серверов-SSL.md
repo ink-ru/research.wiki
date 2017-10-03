@@ -40,7 +40,7 @@
 <!--
 <span title="">**Session hijacking issues in web applications**</span> <span title="">There are several ways in which web applications can subvert SSL and make it less effective.</span> <span title="">For example, session cookies that are not marked as secure can be retrieved by a determined attacker, leading to session hijacking and thus application compromise.</span> <span title="">Such problems are not the fault of SSL, but they do affect its practical applications nevertheless.</span> <span title="">Detecting web application–specific problems is non-trivial to perform in an automated fashion, and this version of the guide does not attempt to do it.</span> <span title="">We leave this problem for the consideration in the future.</span> <span title="">In the meantime, to remove any doubt that might exist about the seriousness of the above-mentioned issues, we will state that any application that incorrectly implements session token propagation should be awarded a zero score.</span>
 -->
-**Проблемы с захватом сессии в веб-приложениях** Существует несколько способов, которыми веб-приложения могут дискредитировать SSL и сделать его менее эффективным. Например, cookie файлы сессий, которые не помечены как защищенные, могут быть получены определенным злоумышленником, что приведет к захвату сеанса и, следовательно, к компрометации приложения. Такие проблемы не являются ошибкой SSL, но тем не менее они влияют на ее практическое применение. Обнаружение проблем, связанных с веб-приложениями, является нетривиальным для автоматического выполнения, и в этой версии мы не пытаемся это сделать. Мы оставляем эту проблему для рассмотрения в будущем. Тем временем, чтобы устранить любые сомнения, которые могут возникнуть в отношении серьезности вышеупомянутых проблем, мы укажем, что любому приложению, которое неправильно реализует распространение токена сеанса, должен быть присвоен нулевой балл.
+**Проблемы с захватом сессии в веб-приложениях** Существует несколько способов, которыми веб-приложения могут дискредитировать SSL и сделать его менее эффективным. Например, cookie файлы сессий, которые не помечены как защищенные, могут быть получены определенным злоумышленником, что приведет к захвату сессии и, следовательно, к компрометации приложения. Такие проблемы не являются ошибкой SSL, но тем не менее они влияют на ее практическое применение. Обнаружение проблем, связанных с веб-приложениями, является нетривиальным для автоматического выполнения, и в этой версии мы не пытаемся это сделать. Мы оставляем эту проблему для рассмотрения в будущем. Тем временем, чтобы устранить любые сомнения, которые могут возникнуть в отношении серьезности вышеупомянутых проблем, мы укажем, что любому приложению, которое неправильно реализует распространение токена сессии, должен быть присвоен нулевой балл.
 
 ### <span title="What Should My Score Be?">Какой должна быть оценка?</span>
 
@@ -98,29 +98,34 @@
 
 ## <span title="Scoring">Оценивание</span>
 
+<!--
 <span title="">SSL is a complex hybrid protocol with support for many features across several phases of operation.</span> <span title="">To account for the complexity, we rate the configuration of an SSL server in three categories, as displayed in.</span> <span title="">We calculate the final score as a combination of the scores in the individual categories, as described in the “Methodology Overview” section.</span>
+-->
+SSL - это сложный гибридный протокол с поддержкой многих функций на нескольких этапах обработки. Чтобы учесть все аспекты, мы оцениваем конфигурацию SSL-сервера в трех категориях, как показано ниже. Мы вычисляем итоговый результат как комбинацию показателей в отдельных категориях, как описано выше в разделе «Методология».
 
-#### <span title="">Table 2. Criteria categories</span>
+#### <span title="Table 2. Criteria categories">Категории критериев оценивания</span>
 
-|<span title="">Category</span>	|<span title="">Score</span>	|
+|<span title="Category">Категория</span>	|<span title="Score">Оценка</span>	|
 |---|---|
-|<span title="">Protocol support</span>	|30%|
-|<span title="">Key exchange</span>	|30%|
-|<span title="">Cipher strength</span>	|40%|
+|<span title="Protocol support">Поддержка протокола</span>	|30%|
+|<span title="Key exchange">Обмен ключами</span>	|30%|
+|<span title="Cipher strength">Криптостойкость шифра</span>	|40%|
 
-<span title="">The sections that follow explain the rating system for each of the categories.</span>
+<span title="The sections that follow explain the rating system for each of the categories.">В следующих разделах объясняется система оценивания для каждой из категорий.</span>
 
-### <span title="">Protocol Support</span>
+### <span title="Protocol Support">Поддержка протоколов</span>
 
-<span title="">First, we look at the protocols supported by an SSL server.</span> <span title="">For example, both SSL 2.0 and SSL 3.0 have known weaknesses.</span> <span title="">Because a server can support several protocols, we use the following algorithm to arrive to the final score:</span>
+<!--
+<span title="">First, we look at the protocols supported by an SSL server.</span> <span title="">For example, both SSL 2.0 and SSL 3.0 have known weaknesses.</span> <span title="">Because a server can support several protocols, we use the following algorithm to arrive to the final score:</span> -->
+Сначала мы рассмотрим протоколы, поддерживаемые сервером SSL. Например, оба протокола SSL 2.0 и SSL 3.0 имеют известные слабые стороны. Поскольку сервер может поддерживать несколько протоколов, мы используем следующий алгоритм для получения окончательного результата:
 
-1. <span title="">Start with the score of the best protocol.</span>
-2. <span title="">Add the score of the worst protocol.</span>
-3. <span title="">Divide the total by 2.</span>
+1. <span title="Start with the score of the best protocol.">Начинаем с оценивания лучшего протокола</span>
+2. <span title="Add the score of the worst protocol.">Производим оценку худшего протокола</span>
+3. <span title="Divide the total by 2.">Получаем среднее арифметическое оценок</span>
 
-#### <span title="">Table 3. Protocol support rating guide</span>
+#### <span title="Table 3. Protocol support rating guide">Оценка по используемым протоколам</span>
 
-|<span title="">Protocol</span>	|<span title="">Score</span>|
+|<span title="Protocol">Протокол</span>	|<span title="Score">Оценка</span>|
 |---|---|
 |SSL 2.0	|0%|
 |SSL 3.0	|80%|
@@ -128,7 +133,7 @@
 |TLS 1.1	|95%|
 |TLS 1.2	|100%|
 
-### <span title="">Key Exchange</span>
+### <span title="Key Exchange">Обмен ключами</span>
 
 <span title="">The key exchange phase serves two functions.</span> <span title="">One is to perform authentication, allowing at least one party to verify the identity of the other party.</span> <span title="">The other is to ensure the safe generation and exchange of the secret keys that will be used during the remainder of the session.</span> <span title="">The weaknesses in the key exchange phase affect the session in two ways:</span>
 
