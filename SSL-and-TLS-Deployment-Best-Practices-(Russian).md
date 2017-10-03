@@ -1,1 +1,0 @@
-Russion version of this article - [[Рекомендации по внедрению SSL и TLS]]
