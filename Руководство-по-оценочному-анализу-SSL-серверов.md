@@ -89,10 +89,13 @@
 * Небезопасная подпись (метод шифрования) сертификата (MD2 или MD5)
 * Небезопасный ключ
 
+<!--
 > <span title="Note">**Замечание**</span>
-> <!--
+>
 > <span title="">Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it.</span> <span title="">Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare.</span> <span title="">Such issues can be considered on a case-by-case basis.</span>
 -->
+> <span title="Note">**Замечание**</span>
+>
 > Некоторые организации создают свои собственные (частные) сертификаты CA, что является полностью законным, если такие сертификаты CA распространяются безопасным образом (например, с помощью настройки браузеров) всем тем, кто в этом нуждается. Без доступа к таким сертификатам мы не сможем проверить, что сайт, который мы проверяем, имеет доверенный сертификат, но мы думаем, что такие сайты будут относительно редкими. Такие случаи можно рассматривать индивидуально.
 
 ## <span title="Scoring">Оценивание</span>
@@ -171,31 +174,39 @@ SSL - это сложный гибридный протокол с поддер�
 |Сила ключа или DH параметра <4096 бит (например, 2048)	|90%|
 |Сила ключа или DH параметра > = 4096 бит (например, 4096)	|100%|
 
+<!--
 > <span title="Note">**Замечание**</span>
-> <!--
+>
 ><span title="">For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole.</span> <span title="">Many servers that support DHE use DH parameters that provide 1024 bits of security.</span> <span title="">On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).</span> -->
+> <span title="Note">**Замечание**</span>
+>
 > Для конфигураций, которые полагаются на обмен ключами DHE или ECDHE, сила DH параметров учитывается при определении защищенности фазы рукопожатия в целом. Многие серверы, поддерживающие DHE, используют параметры DH с 1024 битным ключом шифрования. На таких серверах защищенность фазы обмена ключами никогда не будет превышать 1024 бит, даже если закрытый ключ сильнее (обычно 2048 бит).
 
 ### <span title="Cipher Strength">Криптостойкость шифра</span>
 
+<!--
 <span title="">To break a communication session, an attacker can attempt to break the symmetric cipher used for the bulk of the communication.</span> <span title="">A stronger cipher allows for stronger encryption and thus increases the effort needed to break it.</span> <span title="">Because a server can support ciphers of varying strengths, we arrived at a scoring system that penalizes the use of weak ciphers.</span> <span title="">To calculate the score for this category, we follow this algorithm:</span>
+-->
+Чтобы взломать сеанс связи, злоумышленник может попытаться взломать симметричный шифр, используемый для большей части сообщения. Более стойкий шифр обеспечивает более защищенное шифрование и, следовательно, увеличивает необходимый для его взлома объем усилий. Поскольку сервер может поддерживать шифры различной стойкости, мы пришли к системе оценивания, которая снижает общую оценку за использование слабых шифров. Чтобы вычислить оценку для этой категории, мы следуем этому алгоритму:
 
-1. <span title="">Start with the score of the strongest cipher.</span>
-2. <span title="">Add the score of the weakest cipher.</span>
-3. <span title="">Divide the total by 2.</span>
+1. <span title="Start with the score of the strongest cipher.">Сначала оцениваем самый стойкий шифр</span>
+2. <span title="Add the score of the weakest cipher.">Добавляем оценку самого слабого шифра</span>
+3. <span title="Divide the total by 2.">Получаем среднее арифметическое</span>
 
-#### <span title="">Table 5. Cipher strength rating guide</span>
+#### <span title="Table 5. Cipher strength rating guide">Таблица 5. Оценивание стойкости шифров</span>
 
-|<span title="">Cipher strength</span>	|<span title="">Score</span>|
+|<span title="Cipher strength">Криптостойкость шифра</span>	|<span title="Score">Оценка</span>|
 |---|---|
-|0 bits (no encryption)	|0%|
-|< 128 bits (e.g., 40, 56)	|20%|
-|< 256 bits (e.g., 128, 168)	|80%|
-|>= 256 bits (e.g., 256)	|100%|
+|0 бит (без шифрования)	|0%|
+|< 128 бит (например, 40, 56)	|20%|
+|< 256 бит (например, 128, 168)	|80%|
+|>= 256 бит (например, 256)	|100%|
 
-## <span title="">SSL Configuration Advice</span>
-
+## <span title="SSL Configuration Advice">Совет по настройке SSL</span>
+<!--
 <span title="">The configuration advice from the original document has been superseded by a standalone document with comprehensive coverage of this topic.</span> <span title="">You can download the SSL/TLS Deployment Best Practices document from the SSL Labs web site.</span>
+-->
+Совет по конфигурации из оригинального документа был заменен отдельным документом с полным охватом этой темы. Вы можете загрузить документ "SSL/TLS Deployment Best Practices" с веб-сайта SSL Labs.
 
 <!-- ## Changes
 
