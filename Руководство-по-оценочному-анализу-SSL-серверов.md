@@ -90,8 +90,7 @@
 * Небезопасный ключ
 
 > <span title="Note">**Замечание**</span>
-> 
-<!--
+> <!--
 > <span title="">Some organizations create their own (private) CA certificates, a practice that is entirely legitimate, provided such CA certificates are distributed, in a safe manner (e.g., through the use of customized browsers) to all those who need it.</span> <span title="">Without the access to such certificates we may not be able to verify that a site we are inspecting has a trusted certificate, but we believe that such sites will be relatively rare.</span> <span title="">Such issues can be considered on a case-by-case basis.</span>
 -->
 > Некоторые организации создают свои собственные (частные) сертификаты CA, что является полностью законным, если такие сертификаты CA распространяются безопасным образом (например, с помощью настройки браузеров) всем тем, кто в этом нуждается. Без доступа к таким сертификатам мы не сможем проверить, что сайт, который мы проверяем, имеет доверенный сертификат, но мы думаем, что такие сайты будут относительно редкими. Такие случаи можно рассматривать индивидуально.
@@ -149,9 +148,9 @@ SSL - это сложный гибридный протокол с поддер�
 
 #### <span title="Table 4. Key exchange rating guide">Таблица 4. Оценивание безопасности процесса обмена ключами</span>
 
+<!--
 |<span title="Key exchange aspect">Аспект обмена ключами</span>	|<span title="Score">Оценка</span>|
 |---|---|
-<!--
 |<span title="">Weak key (Debian OpenSSL flaw)</span>	|0%|
 |<span title="">Anonymous key exchange (no authentication)</span>	|0%|
 |<span title="">Key or DH parameter strength < 512 bits</span>	|20%|
@@ -160,6 +159,9 @@ SSL - это сложный гибридный протокол с поддер�
 |<span title="">Key or DH parameter strength < 2048 bits (e.g., 1024)</span>	|80%|
 |<span title="">Key or DH parameter strength < 4096 bits (e.g., 2048)</span>	|90%|
 |<span title="">Key or DH parameter strength >= 4096 bits (e.g., 4096)</span>	|100%|-->
+
+|<span title="Key exchange aspect">Аспект обмена ключами</span>	|<span title="Score">Оценка</span>|
+|---|---|
 |Слабый ключ (уязвимый Debian OpenSSL)	|0%|
 |Анонимный обмен ключами (без аутентификации)	|0%|
 |Сила ключа или DH параметра <512 бит	|20%|
@@ -170,8 +172,7 @@ SSL - это сложный гибридный протокол с поддер�
 |Сила ключа или DH параметра > = 4096 бит (например, 4096)	|100%|
 
 > <span title="Note">**Замечание**</span>
->
-<!--
+> <!--
 ><span title="">For suites that rely on DHE or ECDHE key exchange, the strength of DH parameters is taken into account when determining the strength of the handshake as a whole.</span> <span title="">Many servers that support DHE use DH parameters that provide 1024 bits of security.</span> <span title="">On such servers, the strength of the key exchange will never go above 1024 bits, even if the private key is stronger (usually 2048 bits).</span> -->
 > Для конфигураций, которые полагаются на обмен ключами DHE или ECDHE, сила DH параметров учитывается при определении защищенности фазы рукопожатия в целом. Многие серверы, поддерживающие DHE, используют параметры DH с 1024 битным ключом шифрования. На таких серверах защищенность фазы обмена ключами никогда не будет превышать 1024 бит, даже если закрытый ключ сильнее (обычно 2048 бит).
 
