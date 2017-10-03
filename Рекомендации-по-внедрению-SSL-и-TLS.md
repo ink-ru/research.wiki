@@ -371,7 +371,7 @@ Qualys, Inc. (NASDAQ: QLYS) is a pioneer and leading provider of cloud-based sec
 [7] RFC 7469: Public Key Pinning Extension for HTTP (Evans et al, April 2015)
 
 ## См. также
-* [[Руководство по оценочному анализу серверов SSL]]
+* [[Руководство по оценочному анализу SSL серверов]]
 
 ## Источники
 Оригинал этой статьи на английском языке можно найти [тут](https://github.com/ssllabs/research/wiki/SSL-and-TLS-Deployment-Best-Practices)
