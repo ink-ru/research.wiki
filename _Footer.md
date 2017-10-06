@@ -1,2 +1,22 @@
 <!-- Перевод - george.a.wise@gmail.com -->
-Qualys, логотип Qualys и QualysGuard являются торговыми марками Qualys, Inc. Все остальные продукты или названия могут быть товарными знаками соответствующих компаний.
+
+### <span title="">Слова благодарности</span>
+
+<!--
+<span title="">The first version of this guide was written by Ivan Ristic, and subsequently enhanced by the contributions from the following individuals, listed in alphabetical order: Christian Bockermann, Christian Folini, Robert Hansen, Ofer Shezaf and Colin Watson.</span>
+-->
+Первая версия этого руководства была написана Иваном Ристиком и впоследствии дополнена вкладами следующих лиц, перечисленных в алфавитном порядке: Кристиан Бокерманн, Кристиан Фолини, Роберт Хансен, Офер Шезаф и Колин Уотсон.
+
+## <span title="About SSL Labs">О SSL Labs</span>
+
+<!--
+<span title="">SSL Labs is Qualys’s research effort to understand SSL/TLS and PKI as well as to provide tools and documentation to assist with assessment and configuration.</span> <span title="">Since 2009, when SSL Labs was launched, hundreds of thousands of assessments have been performed using the free online assessment tool.</span> <span title="">Other projects run by SSL Labs include periodic Internet-wide surveys of SSL configuration and SSL Pulse, a monthly scan of about 170,000 most popular SSL-enabled web sites in the world.</span> -->
+SSL Labs - это исследовательское направление компании Qualys целью которого является изучение SSL/TLS и PKI, а также разработка инструментов и документации для их оценки и настройки. С 2009 года, когда была запущен SSL Labs, сотни тысяч оценок были выполнены с использованием бесплатного онлайн-инструмента. Другие проекты, выполняемые SSL Labs, включают периодические интернет-опросы  по тематике SSL и SSL Pulse, ежемесячное сканирование около 170 000 наиболее популярных в мире сайтов с поддержкой SSL.
+
+## <span title="About Qualys">О компании Qualys</span>
+
+<!--
+<span title="">Qualys, Inc. (NASDAQ: QLYS) is a pioneer and leading provider of cloud-based security and compliance solutions with over 9,300 customers in more than 100 countries, including a majority of each of the Forbes Global 100 and Fortune 100.</span> <span title="">The Qualys Cloud Platform and integrated suite of solutions help organizations simplify security operations and lower the cost of compliance by delivering critical security intelligence on demand and automating the full spectrum of auditing, compliance and protection for IT systems and web applications.</span> <span title="">Founded in 1999, Qualys has established strategic partnerships with leading managed service providers and consulting organizations including Accenture, BT, Cognizant Technology Solutions, Deutsche Telekom, Fujitsu, HCL, HP Enterprise, IBM, Infosys, NTT, Optiv, SecureWorks, Tata Communications, Verizon and Wipro.</span> <span title="">The company is also a founding member of the Cloud Security Alliance (CSA).</span> <span title="">For more information, please visit [www.qualys.com](http://www.qualys.com/).</span> -->
+Qualys, Inc. (NASDAQ: QLYS) является пионером и ведущим поставщиком решений для обеспечения безопасности на основе облачных вычислений с более чем 9300 клиентами в более чем 100 странах, включая большую часть компаний из Forbes Global 100 и Fortune 100. Платформа Qualys Cloud и интегрированный пакет решений помогают организациям упростить операции безопасности и снизить затраты на соблюдение требований, предоставляя критически важную информацию по безопасности по запросу и автоматизируя полный спектр аудита, соответствия и защиты IT-систем и веб-приложений. Компания Qualys, основанная в 1999 году, установила стратегические партнерские отношения с ведущими поставщиками услуг и консалтинговыми организациями, включая Accenture, BT, Cognizant Technology Solutions, Deutsche Telekom, Fujitsu, HCL, HP Enterprise, IBM, Infosys, NTT, Optiv, SecureWorks, Tata Communications, Verizon и Wipro. Компания также является одним из основателей Cloud Security Alliance (CSA). Для получения дополнительной информации посетите сайт [www.qualys.com](http://www.qualys.com/).
+
+<span title="Qualys, the Qualys logo and QualysGuard are proprietary trademarks of Qualys, Inc.">Qualys, логотип Qualys и QualysGuard являются торговыми марками Qualys, Inc.</span> <span title="All other products or names may be trademarks of their respective companies.">Все остальные продукты или названия могут быть товарными знаками соответствующих компаний.</span>
