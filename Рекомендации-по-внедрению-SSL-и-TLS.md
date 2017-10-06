@@ -1,360 +1,255 @@
-Version 1.6-draft (31 March 2017)
+Версия 1.6 (31 марта 2017 года)
 
-SSL/TLS is a deceptively simple technology. It is easy to deploy, and it just works--except when it does not. The main problem is that encryption is not often easy to deploy correctly. To ensure that TLS provides the necessary security, system administrators and developers must put extra effort into properly configuring their servers and developing their applications.
+SSL/ TLS - обманчиво простая технология. Его легко развернуть, и он просто работает, за исключением случаев, когда он этого не делает. Основная проблема заключается в том, что правильная настройка шифрования не такая простая задача. Чтобы гарантировать, что TLS обеспечивает необходимую безопасность, системные администраторы и разработчики должны приложить дополнительные усилия для правильной настройки своих серверов и доработки своих приложений.
 
-In 2009, we began our work on SSL Labs because we wanted to understand how TLS was used and to remedy the lack of easy-to-use TLS tools and documentation. We have achieved some of our goals through our global surveys of TLS usage, as well as the online assessment tool, but the lack of documentation is still evident. This document is a step toward addressing that problem.
+В 2009 году мы начали работу над SSL Labs, потому что мы хотели понять, как использовался TLS, и чтобы устранить недостаток простых в использовании TLS инструментов и документации. Мы достигли некоторых из наших целей посредством сбора глобальной статистики использования TLS, а также разработки оценочного онлайн-инструмента, но нехватка документации все еще очевидна. Этот документ является шагом для решения этой проблемы.
 
-Our aim here is to provide clear and concise instructions to help overworked administrators and programmers spend the minimum time possible to deploy a secure site or web application. In pursuit of clarity, we sacrifice completeness, foregoing certain advanced topics. The focus is on advice that is practical and easy to follow. For those who want more information, Section 6 gives useful pointers.
+Наша цель - предоставить четкие и краткие инструкции, чтобы позволить перегруженным администраторам и программистам потратить минимальное время на развертывание безопасного сайта или веб-приложения. Стремясь к ясности, мы жертвуем полнотой, не говоря уже о некоторых узких темах. Основное внимание уделяется практическим рекомендациям, которым легко следовать. Раздел 6 содержит полезную информацию для тех, кто хочет получить дополнительную информацию.
 
-1 Private Key and Certificate
+ 1 Закрытый ключ и сертификат
 
-In TLS, all security starts with the server's cryptographic identity; a strong private key is needed to prevent attackers from carrying out impersonation attacks. Equally important is to have a valid and strong certificate, which grants the private key the right to represent a particular hostname. Without these two fundamental building blocks, nothing else can be secure.
+В TLS вся безопасность начинается с криптографического идентификатора сервера; стойкого закрытого ключа необходимого для предотвращения атак злоумышленников с использованием имитации авторизации (атака с изменением авторства). Не менее важно иметь действительный и стойкий сертификат, который предоставляет закрытому ключу право представлять конкретное имя хоста. Без этих двух основных строительных блоков ничто другое не может обеспечить безопасность.
 
-1.1 Use 2048-Bit Private Keys
+ 1.1 Используйте 2048-битные закрытые ключи
 
-For most web sites, security provided by 2,048-bit RSA keys is sufficient. The RSA public key algorithm is widely supported, which makes keys of this type a safe default choice. At 2,048 bits, such keys provide about 112 bits of security. If you want more security than this, note that RSA keys don't scale very well. To get 128 bits of security, you need 3,072-bit RSA keys, which are noticeably slower. ECDSA keys provide an alternative that offers better security and better performance. At 256 bits, ECDSA keys provide 128 bits of security. A small number of older clients don't support ECDSA, but modern clients do. It's possible to get the best of both worlds and deploy with RSA and ECDSA keys simultaneously if you don't mind the overhead of managing such a setup.
+Для большинства веб-сайтов достаточно обеспечить криптостойкость, обеспечиваемую 2048-разрядными ключами RSA. Алгоритм открытого ключа RSA широко поддерживается, что делает выбор таких ключей предпочтительным и безосным. При использовании 2048 бит, такие ключи обеспечивают устойчивость примерно на уровне 112 бит. Если вы хотите больше безопасности, чем эта, обратите внимание, что ключи RSA не очень хорошо масштабируются. Чтобы получить уровень безопасности не менее 128 бит, вам нужны 3072-разрядные ключи RSA, которые заметно медленнее. Ключи ECDSA предоставляют альтернативу, которая обеспечивает лучшую безопасность и лучшую производительность. При использовании 256-ти бит, ключи ECDSA обеспечивают уровень безопасности в 128 бит. Небольшое количество старых клиентских приложений не поддерживают ECDSA, но современные клиенты полностью поддерживают этот алгоритм. Можно получить лучшее из обоих алгоритмов и развернуть сервер с RSA и ECDSA-ключами одновременно, если вы не против накладных расходов на настройку такой схемы.
 
-1.2 Protect Private Keys
+ 1.2 Защита закрытых ключей
 
-Treat your private keys as an important asset, restricting access to the smallest possible group of employees while still keeping your arrangements practical. Recommended policies include the following:
+Относитесь к своим секретным ключам как к важному активу, предоставляя доступ минимально возможной группе сотрудников, в разумных пределах. Рекомендуемые политики включают следующее:
 
-Generate private keys on a trusted computer with sufficient entropy. Some CAs offer to generate private keys for you; run away from them.
+Создавайте секретные ключи на доверенном компьютере с достаточной энтропией. Некоторые ЦС предлагают создавать закрытые ключи для вас; это категорически неприемлемо.
 
-Password-protect keys from the start to prevent compromise when they are stored in backup systems. Private key passwords don’t help much in production because a knowledgeable attacker can always retrieve the keys from process memory. There are hardware devices (called Hardware Security Modules, or HSMs) that can protect private keys even in the case of server compromise, but they are expensive and thus justifiable only for organizations with strict security requirements.
+Необходимо изначально защитить ключи паролем, чтобы предотвратить компрометирование, когда они попадают в системы резервного копирования. Пароли закрытых ключей не очень помогают на рабочих серверах, потому что осведомленный злоумышленник всегда может извлекать ключи из памяти процесса. Существуют аппаратные устройства (так называемые аппаратные модули безопасности или HSM), которые могут защитить частные ключи даже в случае компрометации сервера, но они дороги и, следовательно, оправданы только для организаций с жесткими требованиями безопасности.
 
-After compromise, revoke old certificates and generate new keys.
+После компрометации отмените старые сертификаты и создайте новые ключи.
 
-Renew certificates yearly, and more often if you can automate the process. Most sites should assume that a compromised certificate will be impossible to revoke reliably; certificates with shorter lifespans are therefore more secure in practice.
+Обновляйте сертификаты ежегодно и чаще, если вы можете автоматизировать процесс. Большинство сайтов должны предполагать, что скомпрометированный сертификат невозможно будет достоверно отозвать; поэтому сертификаты с более короткими сроками жизни являются более безопасными на практике.
 
-Unless keeping the same keys is important for public key pinning, you should also generate new private keys whenever you're getting a new certificate.
+За исключением случаев когда сохранение старых ключей важно для сохранения открытого ключа, вы должны генерировать новые закрытые ключи всякий раз, когда вы получаете новый сертификат.
 
-1.3 Ensure Sufficient Hostname Coverage
+ 1.3. Обеспечение достаточного покрытия имени хоста
 
-Ensure that your certificates cover all the names you wish to use with a site. Your goal is to avoid invalid certificate warnings, which confuse users and weaken their confidence.
+Убедитесь, что ваши сертификаты охватывают все имена, которые вы хотите использовать для сайта. Ваша цель - избежать недопустимых предупреждений о сертификатах, которые путают пользователей и ослабляют их доверие.
 
-Even when you expect to use only one domain name, remember that you cannot control how your users arrive at the site or how others link to it. In most cases, you should ensure that the certificate works with and without the www prefix (e.g., that it works for both example.com and www.example.com). The rule of thumb is that a secure web server should have a certificate that is valid for every DNS name configured to point to it.
+Даже если вы планируете использовать только одно доменное имя, помните, что вы не можете контролировать, как ваши пользователи приходят на сайт или как другие ссылаются на него. В большинстве случаев вы должны убедиться, что сертификат работает с префиксом www и без него (например, он работает как для example.com, так и для www.example.com ). Эмпирическое правило состоит в том, что у безопасного веб-сервера должен быть сертификат, действительный для каждого DNS-имени, настроенного для указания на этот сервер.
 
-Wildcard certificates have their uses, but avoid using them if it means exposing the underlying keys to a much larger group of people, and especially if doing so crosses team or department boundaries. In other words, the fewer people there are with access to the private keys, the better. Also be aware that certificate sharing creates a bond that can be abused to transfer vulnerabilities from one web site or server to all other sites and servers that use the same certificate (even when the underlying private keys are different).
+Шаблонные сертификаты (wildcard) можно использовать в определенных случаях, но не используйте их, если это может открыть дочерние ключи более многочисленной группе людей, и особенно если видимость выйдет за границы структурных подразделений организации. Другими словами, чем меньше людей имеют доступ к закрытым ключам, тем лучше. Также имейте в виду, что совместное использование сертификатов создает связь, которой можно злоупотреблять для передачи уязвимостей с одного веб-сайта или сервера на все другие сайты и серверы, которые используют один и тот же сертификат (даже если лежащие в основе закрытые ключи отличаются).
 
-1.4 Obtain Certificates from a Reliable CA
+ 1.4 Получайте сертификаты от надежного центра сертификации
 
-Select a Certification Authority (CA) that is reliable and serious about its certificate business and security. Consider the following criteria when selecting your CA:
+Выберите сертифицирующий центр (ЦС), который является надежным и серьезно относится к безопасности и своей деятельности. При выборе центра сертификации учитывайте следующие критерии:
 
-Security posture All CAs undergo regular audits, but some are more serious about security than others. Figuring out which ones are better in this respect is not easy, but one option is to examine their security history, and, more important, how they have reacted to compromises and if they have learned from their mistakes.
+Состояние безопасности Все ЦС проходят регулярные аудиты, но некоторые более серьезно относятся к безопасности, чем другие. Выяснить какие из них лучше в этом отношении непросто, но один из вариантов - изучить их историю безопасности и, что более важно, как они отреагировали на компрометации, и учатся ли они на своих ошибках.
 
-Business focus CAs whose activities constitute a substantial part of their business have everything to lose if something goes terribly wrong, and they probably won’t neglect their certificate division by chasing potentially more lucrative opportunities elsewhere.
+Основа бизнеса ЦС, чья деятельность составляет значительную часть своего бизнеса, имеет все шансы, чтобы прогореть, если что-то пойдет не так, и они, вероятно, не будут пренебрежительно относится к направлению сертификации, преследуя потенциально более прибыльные возможности в других направлениях.
 
-Services offered At a minimum, your selected CA should provide support for both Certificate Revocation List (CRL) and Online Certificate Status Protocol (OCSP) revocation methods, with rock-solid network availability and performance. Many sites are happy with domain-validated certificates, but you also should consider if you'll ever require Extended Validation (EV) certificates. In either case, you should have a choice of public key algorithm. Most web sites use RSA today, but ECDSA may become important in the future because of its performance advantages.
+Предлагаемые услуги Выбранный ЦС как минимум должен обеспечивать поддержку как списков отзыва сертификатов (CRL), так и Online Certificate Status Protocol (OCSP) с надежной доступностью и производительностью сети. Многие сайты довольствуются сертификатами для доменов, но вы также должны подумать, потребуется ли вам когда-либо расширенные сертификаты (EV). В любом случае вы должны выбрать алгоритм шифрования для открытого ключа. Большинство веб-сайтов сегодня используют RSA, но ECDSA может стать более востребованным в будущем из-за его преимуществ для производительности.
 
-Certificate management options If you need a large number of certificates and operate in a complex environment, choose a CA that will give you good tools to manage them.
+Дополнительные функции управления сертификатами Если вам нужно большое количество сертификатов и вы будете работать в сложных условиях, выберите ЦС, который даст вам хорошие инструменты для управления ими.
 
-Support Choose a CA that will give you good support if and when you need it.
+Поддержка Выберите ЦС, который даст вам хорошую поддержку, если и когда она вам нужна.
 
-Note
+Замечание
 
-For best results, acquire your certificates well in advance and at least one week before deploying them to production. This practice (1) helps avoid certificate warnings for some users who don't have the correct time on their computers and (2) helps avoid failed revocation checks with CAs who need extra time to propagate new certificates as valid to their OCSP responders. Over time, try to extend this "warm-up" period to 1-3 months. Similarly, don't wait until your certificates are about to expire to replace them. Leaving an extra several months there would similarly help with people whose clocks are incorrect in the other direction.
-1.5 Use Strong Certificate Signature Algorithms
+Для достижения наилучших результатов приобретите свои сертификаты заблаговременно и по крайней мере за одну неделю до их размещения на сервере. Эта практика (1) помогает избежать предупреждений о сертификатах для некоторых пользователей, у которых не правильно установлено время на компьютерах, и (2) помогает избежать сбоев проверки отзыва с помощью ЦС, которым требуется дополнительное время для распространения новых сертификатов как действительных на OCSP серверы. Со временем попробуйте продлить этот период "пересменки" до 1-3 месяцев. Аналогично, не ждите, пока срок действия ваших сертификатов подойдет к концу, чтобы их заменить. Начиная перевыпуск сертификатов ранее на несколько месяцев, можно захватить большее количество людей, чьи часы неверно настроены.
 
-Certificate security depends (1) on the strength of the private key that was used to sign the certificate and (2) the strength of the hashing function used in the signature. Until recently, most certificates relied on the SHA1 hashing function, which is now considered insecure. As a result, we're currently in transition to SHA256. As of January 2016, you shouldn't be able to get a SHA1 certificate from a public CA. The existing SHA1 certificates will continue to work (with warnings in some browsers), but only until the end of 2016.
+ 1.5 Используйте стойкие алгоритмы подписи сертификата
 
-2 Configuration
+Безопасность сертификата зависит (1) от стойкости закрытого ключа, который использовался для подписания сертификата, и (2) силы хеширования, используемого в подписи. До недавнего времени большинство сертификатов основывались на функции хэширования SHA1, которая в настоящее время считается небезопасной. Как следствие, мы сейчас переходим на SHA256. По состоянию на январь 2016 года вы не сможете получить сертификат SHA1 из открытого центра сертификации. Существующие сертификаты SHA1 будут продолжать работать (с предупреждениями в некоторых браузерах), но только до конца 2016 года.
 
-With correct TLS server configuration, you ensure that your credentials are properly presented to the site’s visitors, that only secure cryptographic primitives are used, and that all known weaknesses are mitigated.
+2. Конфигурация
 
-2.1 Use Complete Certificate Chains
+Используя правильную конфигурацию сервера TLS вы гарантируете, что ваши учетные данные будут правильно представлены посетителям сайта, что используются только защищенные криптографические примитивы и что все известные уязвимости устранены.
 
-In most deployments, the server certificate alone is insufficient; two or more certificates are needed to build a complete chain of trust. A common configuration problem occurs when deploying a server with a valid certificate, but without all the necessary intermediate certificates. To avoid this situation, simply use all the certificates provided to you by your CA.
+ 2.1 Используйте полные цепочки сертификатов
 
-An invalid certificate chain effectively renders the server certificate invalid and results in browser warnings. In practice, this problem is sometimes difficult to diagnose because some browsers can reconstruct incomplete chains and some can’t. All browsers tend to cache and reuse intermediate certificates.
+В большинстве развертываний сертификат сервера недостаточно; для создания полной цепи доверия необходимы два или более сертификата. Распространенная проблема конфигурации возникает при развертывании сервера с действующим сертификатом, но без всех необходимых промежуточных сертификатов. Чтобы избежать этой ситуации, просто используйте все сертификаты, предоставленные вам вашим центром сертификации.
 
-2.2 Use Secure Protocols
+Недействительная цепочка сертификатов фактически делает сертификат сервера недействительным и приводит к предупреждениям браузера. На практике эту проблему иногда трудно диагностировать, поскольку некоторые браузеры могут восстанавливать незавершенные цепи, а некоторые не могут. Все браузеры имеют тенденцию кэшировать и повторно использовать промежуточные сертификаты.
 
-There are five protocols in the SSL/TLS family: SSL v2, SSL v3, TLS v1.0, TLS v1.1, and TLS v1.2:
+ 2.2 Используйте защищенные протоколы
 
-SSL v2 is insecure and must not be used. This protocol version is so bad that it can be used to attack RSA keys and sites with the same name even if they are on an entirely different servers (the DROWN attack).
+В семействе SSL/TLS существует пять протоколов: SSL v2, SSL v3, TLS v1.0, TLS v1.1 и TLS v1.2:
 
-SSL v3 is insecure when used with HTTP (the POODLE attack) and weak when used with other protocols. It’s also obsolete and shouldn’t be used.
+SSL v2 не является безопасным и не должен использоваться. Эта версия протокола настолько плоха, что ее можно использовать для атаки ключей RSA и сайтов с тем же именем, даже если они находятся на совершенно разных серверах (атака DROWN).
 
-TLS v1.0 is also a legacy protocol that shouldn't be used, but it's typically still necessary in practice. Its major weakness (BEAST) has been mitigated in modern browsers, but other problems remain.
+SSL v3 небезопасен при использовании с HTTP (уязвим к POODLE) и слаб при использовании с другими протоколами. Он тоже устарел и не должен использоваться.
 
-TLS v1.1 and v1.2 are both without known security issues, but only v1.2 provides modern cryptographic algorithms.
+TLS v1.0 также является устаревшим протоколом, который не должен использоваться, но он все еще используется для определенных задач. Его основная слабость (BEAST) была устранена в современных браузерах, но остаются другие проблемы.
 
-TLS v1.2 should be your main protocol because it's the only version that offers modern authenticated encryption (also known as AEAD). If you don't support TLS v1.2 today, your security is lacking.
+TLS v1.1 и v1.2 оба не имеют известных проблем безопасности, но только v1.2 поддерживает современные криптографические алгоритмы.
 
-In order to support older clients, you may need to continue to support TLS v1.0 and TLS v1.1 for now. However, you should plan to retire TLS v1.0 in the near future. For example, the PCI DSS standard will require all sites that accept credit card payments to remove support for TLS v1.0 by June 2018.
+TLS v1.2 должен быть вашим основным протоколом, потому что это единственная версия, которая предлагает современное аутентифицированное шифрование (также известное как AEAD). Если вы не используете TLS v1.2 сегодня, ваш уровень безопасности равен нулю.
 
-Work is currently under way to design TLS v1.3, with the aims to remove all obsolete and insecure features and to make improvements that will keep our communication secure in the following decades.
+Для поддержки старых клиентов вам, возможно, придется продолжать поддерживать TLS v1.0 и TLS v1.1. Однако в ближайшем будущем вам следует планировать отключение TLS v1.0. Например, стандарт PCI DSS требует, чтобы все сайты, принимающие платежи по кредитным картам, удалили поддержку TLS v1.0 к июню 2018 года.
 
-2.3 Use Secure Cipher Suites
+В настоящее время ведется работа по разработке TLS v1.3 с целью устранения всех устаревших и небезопасных функций и внесения улучшений, которые обеспечат безопасность наших коммуникаций в следующие десятилетия.
 
-To communicate securely, you must first ascertain that you are communicating directly with the desired party (and not through someone else who will eavesdrop) and exchanging data securely. In SSL and TLS, cipher suites define how secure communication takes place. They are composed from varying building blocks with the idea of achieving security through diversity. If one of the building blocks is found to be weak or insecure, you should be able to switch to another.
+ 2.3 Используйте безопасные пакеты шифрования
 
-You should rely chiefly on the AEAD suites that provide strong authentication and key exchange, forward secrecy, and encryption of at least 128 bits. Some other, weaker suites may still be supported, provided they are negotiated only with older clients that don't support anything better.
+Чтобы безопасно общаться, вы должны сначала убедиться, что вы общаетесь напрямую с желаемой стороной (а не через кого-то, кто будет подслушивать) и безопасно обмениваться данными. В протоколах SSL и TLS пакеты шифрования (сiphersuite https://habrahabr.ru/company/yandex/blog/258673/) определяют, как происходит безопасная передача данных. Для реализации идеи обеспечения безопасности посредством разнообразия, они состоят из различных компонентов. Если один из компонентов окажется слабым или небезопасным, вы сможете переключиться на другой.
 
-There are several obsolete cryptographic primitives that must be avoided:
+Вы должны полагаться главным образом на пакеты AEAD, которые обеспечивают надежную аутентификацию и обмен ключами, прямую секретность и шифрование не менее 128 бит. Некоторые другие, более слабые пакеты могут по-прежнему поддерживаться при условии, что они взаимодействуют только с старыми клиентами, которые не поддерживают ничего лучше.
 
-Anonymous Diffie-Hellman (ADH) suites do not provide authentication.
+Существует несколько устаревших криптографических примитивов, которых следует избегать:
 
-NULL cipher suites provide no encryption.
+Анонимные пакеты Диффи-Хеллмана (ADH) не предоставляют аутентификацию.
 
-Export cipher suites are insecure when negotiated in a connection, but they can also be used against a server that prefers stronger suites (the FREAK attack).
+В пакета NULL-шифров нет шифрования.
 
-Suites with weak ciphers (typically of 40 and 56 bits) use encryption that can easily be broken.
+Экспортные блоки шифрования небезопасны при установлении соединения, но они также могут использоваться для взаимодействия с сервером, который предпочитает более стойкие пакеты (атака FREAK).
 
-RC4 is insecure.
+Пакеты со слабыми шифрами (обычно 40 и 56 бит) используют шифрование, которое можно легко взломать.
 
-3DES is slow and weak.
+RC4 небезопасен.
 
-Use the following suite configuration, designed for both RSA and ECDSA keys, as your starting point:
+3DES медленный и слабый.
 
-TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
-TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
-TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
-TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
-TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
-TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
-TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
-Warning
+Используйте следующую конфигурацию, предназначенную для ключей RSA и ECDSA, в качестве отправной точки:
 
-We recommend that you always first test your TLS configuration in a staging environment, transferring the changes to the production environment only when certain that everything works as expected. Please note that the above is a generic list and that not all systems (especially the older ones) support all the suites. That's why it's important to test first.
-The above example configuration uses standard TLS suite names. Some platforms use nonstandard names; please refer to the documentation for your platform for more details. For example, the following suite names would be used with OpenSSL:
+TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 TLS_DHE_RSA_WITH_AES_128_GCM_SHA256 TLS_DHE_RSA_WITH_AES_256_GCM_SHA384 TLS_DHE_RSA_WITH_AES_128_CBC_SHA TLS_DHE_RSA_WITH_AES_256_CBC_SHA TLS_DHE_RSA_WITH_AES_128_CBC_SHA256 TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+Внимание
 
-ECDHE-ECDSA-AES128-GCM-SHA256
-ECDHE-ECDSA-AES256-GCM-SHA384
-ECDHE-ECDSA-AES128-SHA
-ECDHE-ECDSA-AES256-SHA
-ECDHE-ECDSA-AES128-SHA256
-ECDHE-ECDSA-AES256-SHA384
-ECDHE-RSA-AES128-GCM-SHA256
-ECDHE-RSA-AES256-GCM-SHA384
-ECDHE-RSA-AES128-SHA
-ECDHE-RSA-AES256-SHA
-ECDHE-RSA-AES128-SHA256
-ECDHE-RSA-AES256-SHA384
-DHE-RSA-AES128-GCM-SHA256
-DHE-RSA-AES256-GCM-SHA384
-DHE-RSA-AES128-SHA
-DHE-RSA-AES256-SHA
-DHE-RSA-AES128-SHA256
-DHE-RSA-AES256-SHA256
-2.4 Select Best Cipher Suites
+Мы рекомендуем вам всегда сначала тестировать конфигурацию TLS в закрытой тестовой среде, перенося изменения на основной сервер только тогда, когда есть уверенность, что все работает так, как должно. Обратите внимание, что приведенный выше список является приблизительным и что не все системы (особенно старые) поддерживают все пакеты. Вот почему сначала важно производить тестирование.
 
-In SSL v3 and later protocol versions, clients submit a list of cipher suites that they support, and servers choose one suite from the list to use for the connection. Not all servers do this well, however; some will select the first supported suite from the client's list. Having servers actively select the best available cipher suite is critical for achieving the best security.
+В приведенной выше для примера конфигурации используются стандартные имена пакетов TLS. Некоторые платформы используют нестандартные имена; более подробную информацию можно найти в документации для вашей платформы. Например, в OpenSSL будут использоваться следующие имена пакетов:
 
-2.5 Use Forward Secrecy
+ECDHE-ECDSA-AES128-GCM-SHA256 ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-AES128-SHA ECDHE-ECDSA-AES256-SHA ECDHE-ECDSA-AES128-SHA256 ECDHE-ECDSA-AES256-SHA384 ECDHE-RSA- AES128-GCM-SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES128-SHA ECDHE-RSA-AES256-SHA ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES256-SHA384 DHE-RSA-AES128-GCM- SHA256 DHE-RSA-AES256-GCM-SHA384 DHE-RSA-AES128-SHA DHE-RSA-AES256-SHA DHE-RSA-AES128-SHA256 DHE-RSA-AES256-SHA256
+ 2.4. Выбирайте лучший пакет шифрования
 
-Forward secrecy (sometimes also called perfect forward secrecy) is a protocol feature that enables secure conversations that are not dependent on the server’s private key. With cipher suites that do not provide forward secrecy, someone who can recover a server’s private key can decrypt all earlier recorded encrypted conversations. You need to support and prefer ECDHE suites in order to enable forward secrecy with modern web browsers. To support a wider range of clients, you should also use DHE suites as fallback after ECDHE. Avoid the RSA key exchange unless absolutely necessary. My proposed default configuration in Section 2.3 contains only suites that provide forward secrecy.
+В версиях протокола SSL v3 и в более поздних версиях клиенты представляют список поддерживаемых ими наборов шифров, а серверы выбирают один набор из списка для использования для соединения. Однако не все серверы делают это хорошо; некоторые из них будут выбирать первый поддерживаемый пакет из клиентского списка. Наличие серверов, активно выбирающих наилучший доступный набор шифров, имеет решающее значение для достижения наилучшей безопасности.
 
-2.6 Use Strong Key Exchange
+ 2.5 Используйте прямую секретность (forward secrecy, FS)
 
-For the key exchange, public sites can typically choose between the classic ephemeral Diffie-Hellman key exchange (DHE) and its elliptic curve variant, ECDHE. There are other key exchange algorithms, but they're generally insecure in one way or another. The RSA key exchange is still very popular, but it doesn't provide forward secrecy.
+Прямая секретность (иногда также называемая безупречной секретностью - perfect forward secrecy, PFS) - это функция протокола, которая обеспечивает безопасный обмен данными, которые не зависят от закрытого ключа сервера. При использовании пакетов шифрования, которые не обеспечивают прямую секретность, кто-то, кто может восстановить закрытый ключ сервера, может расшифровать все ранее записанные зашифрованные разговоры. Вам необходимо поддерживать и выбирать пакеты ECDHE, чтобы обеспечить прямую секретность для современных веб-браузеров. Для поддержки более широкого круга клиентов вы также должны использовать пакеты DHE в качестве резерва после ECDHE. Допускайте обмен ключами RSA только если это абсолютно необходимо. Мы предлагаем использовать только те пакеты, из раздела 2.3. которые обеспечивают прямую секретность.
 
-In 2015, a group of researchers published new attacks against DHE; their work is known as the Logjam attack.[2] The researchers discovered that lower-strength DH key exchanges (e.g., 768 bits) can easily be broken and that some well-known 1,024-bit DH groups can be broken by state agencies. To be on the safe side, if deploying DHE, configure it with at least 2,048 bits of security. Some older clients (e.g., Java 6) might not support this level of strength. For performance reasons, most servers should prefer ECDHE, which is both stronger and faster. The secp256r1 named curve (also known as P-256) is a good choice in this case.
+ 2.6. Используйте безопасный обмен ключами
 
-2.7 Mitigate Known Problems
+Для обмена ключами среднестатистические сайты обычно выбирают между классическим эфемерным обменом ключами Диффи-Хеллмана (DHE) и его вариантом эллиптической кривой ECDHE. Существуют и другие алгоритмы обмена ключами, но они в какой-то мере небезопасны. Обмен ключами RSA по-прежнему очень популярен, но он не обеспечивает прямую секретность (FS).
 
-There have been several serious attacks against SSL and TLS in recent years, but they should generally not concern you if you're running up-to-date software and following the advice in this guide. (If you're not, I'd advise testing your systems using SSL Labs and taking it from there.) However, nothing is perfectly secure, which is why it is a good practice to keep an eye on what happens in security. Promptly apply vendor patches if and when they become available; otherwise, rely on workarounds for mitigation.
+В 2015 году группа исследователей опубликовала новые типы атак против DHE; их работа известна как атака Logjam [2]. Исследователи обнаружили, что обмены нестойкими DH ключами (например, 768 бит) могут быть легко взломаны и что некоторые известные 1024-битные DH ключи могут быть взломаны государственными органами. Чтобы быть в безопасности, при развертывании DHE, настройте его как минимум на 2048 бит безопасности. Некоторые старые клиенты (например Java 6) могут не поддерживать этот уровень криптостойкости. По соображениям производительности большинство серверов должны предпочесть ECDHE, который является более стойким и быстрым. Кривая secp256r1 (также известная как P-256 ) является хорошим выбором в этом случае.
 
-3 Performance
+ 2.7 Устраните известные уязвимости
 
-Security is our main focus in this guide, but we must also pay attention to performance; a secure service that does not satisfy performance criteria will no doubt be dropped. With proper configuration, TLS can be quite fast. With modern protocols—for example, HTTP/2—it might even be faster than plaintext communication.
+В последние годы было несколько серьезных атак на SSL и TLS, но они, как правило, не касаются вас, если вы обновляете программное обеспечение и следуете рекомендациям в этом руководстве. (Если вы этого не делаете, я бы посоветовал проверить ваши системы с помощью SSL Labs и посмотреть на результат). Однако ничто не является абсолютно безопасным, поэтому рекомендуется внимательно следить за тем, что происходит в сфере безопасности. Быстро применяйте патчи разработчиков, если и когда они станут доступными; в противном случае вы можете полагаться только на удачу.
 
-3.1 Avoid Too Much Security
+3                                    Производительность
 
-The cryptographic handshake, which is used to establish secure connections, is an operation for which the cost is highly influenced by private key size. Using a key that is too short is insecure, but using a key that is too long will result in “too much” security and slow operation. For most web sites, using RSA keys stronger than 2,048 bits and ECDSA keys stronger than 256 bits is a waste of CPU power and might impair user experience. Similarly, there is little benefit to increasing the strength of the ephemeral key exchange beyond 2,048 bits for DHE and 256 bits for ECDHE. There are no clear benefits of using encryption above 128 bits.
+Безопасность - главная тема этого руководства, но мы также должны обратить внимание на производительность; безопасный сервис, который не удовлетворяет критериям эффективности, без сомнения не будет востребован. При правильной настройке TLS может быть довольно быстрым. С современными протоколами, например, HTTP/2 он может быть даже быстрее, чем обычный обмен данными.
 
-3.2 Use Session Resumption
+ 3.1 Избегайте слишком большой безопасности
 
-Session resumption is a performance-optimization technique that makes it possible to save the results of costly cryptographic operations and to reuse them for a period of time. A disabled or nonfunctional session resumption mechanism may introduce a significant performance penalty.
+Криптографическое рукопожатие, которое используется для установления защищенных соединений, представляет собой операцию на стоимость (объем накладных расходов) которой сильно влияет размер закрытого ключа. Использование слишком короткого ключа небезопасно, но использование слишком длинного ключа приведет к «слишком большой» безопасности и замедлит работу. Для большинства веб-сайтов использование ключей RSA, более сильных, чем 2048 бит, и ключей ECDSA, более сильных, чем 256 бит, приводит к потери мощности процессора и может негативно повлиять на взаимодействие с пользователем. Точно так же мало пользы приносит увеличение стойкости фазы обмена эфемерными ключами выше 2048 бит для DHE и 256 бит для ECDHE. Нет никаких явных преимуществ использования шифрования выше 128 бит.
 
-3.3 Use WAN Optimization and HTTP/2
+ 3.2 Используйте возобновляемые сессии
 
-These days, TLS overhead doesn't come from CPU-hungry cryptographic operations, but from network latency. A TLS handshake, which can start only after the TCP handshake completes, requires a further exchange of packets and is more expensive the further away you are from the server. The best way to minimize latency is to avoid creating new connections—in other words, to keep existing connections open for a long time (keep-alives). Other techniques that provide good results include supporting modern protocols such as HTTP/2 and using WAN optimization (usually via content delivery networks).
+Возобновление сессии - это метод оптимизации производительности, который позволяет сохранить результаты дорогостоящих криптографических операций и повторно использовать их в течение определенного периода времени. Неисправный или нефункциональный механизм возобновления сессий может привести к значительному снижению производительности.
 
-3.4 Cache Public Content
+ 3.3 Используйте WAN Optimization и HTTP/2
 
-When communicating over TLS, browsers might assume that all traffic is sensitive. They will typically use the memory to cache certain resources, but once you close the browser, all the content may be lost. To gain a performance boost and enable long-term caching of some resources, mark public resources (e.g., images) as public.
+В наши дни накладные расходы TLS происходят не из криптографических операций с использованием процессора, а из-за задержек сети. Рукопожатие TLS, которое может начаться только после завершения рукопожатия TCP, требует большего объема пакетов и тем дороже, чем дальше от сервера находится клиент. Лучший способ свести к минимуму задержку - это не создавать новые подключения, другими словами, поддерживать существующие соединения в течение длительного времени (keep-alives). Другие методы, обеспечивающие хорошие результаты, включают поддержку современных протоколов, таких как HTTP/2, и использование WAN оптимизации (обычно через сети доставки контента - CDN).
 
-3.5 Use OCSP Stapling
+ 3.4. Используйте кэш
 
-OCSP stapling is an extension of the OCSP protocol that delivers revocation information as part of the TLS handshake, directly from the server. As a result, the client does not need to contact OCSP servers for out-of-band validation and the overall TLS connection time is significantly reduced. OCSP stapling is an important optimization technique, but you should be aware that not all web servers provide solid OCSP stapling implementations. Combined with a CA that has a slow or unreliable OCSP responder, such web servers might create performance issues. For best results, simulate failure conditions to see if they might impact your availability.
+При передаче данных через TLS браузеры могут считать, что весь трафик формируется динамически. Обычно они используют память для кэширования определенных ресурсов, но как только вы закроете браузер, все содержимое может быть потеряно. Чтобы повысить производительность и обеспечить долгосрочное кэширование некоторых ресурсов, явно пометьте статичные ресурсы (например, изображения) меткой "public" в заголовке ответа сервера (https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/http-caching).
 
-3.6 Use Fast Cryptographic Primitives
+ 3.5 Используйте OCSP Stapling
 
-In addition to providing the best security, my recommended cipher suite configuration also provides the best performance. Whenever possible, use CPUs that support hardware-accelerated AES. After that, if you really want a further performance edge (probably not needed for most sites), consider using ECDSA keys.
+OCSP Stapling является расширением протокола OCSP, который передает OCSP данные как часть рукопожатия TLS, непосредственно с сервера. В результате клиенту не нужно связываться с серверами OCSP для внеполосной проверки, и общее время соединения TLS значительно уменьшается. OCSP Stapling является важным методом оптимизации, но вы должны знать, что не все веб-серверы обеспечивают надежную реализацию этой технологии. В сочетании с ЦС, у которого есть медленный или ненадежный OCSP сервер, такие веб-серверы могут создавать проблемы с производительностью. Для достижения наилучших результатов имитируйте условия сбоя, чтобы увидеть, могут ли они повлиять на доступность ваших ресурсов.
 
-4 HTTP and Application Security
+ 3.6 Используйте быстрые криптографические примитивы (алгоритмы)
 
-The HTTP protocol and the surrounding platform for web application delivery continued to evolve rapidly after SSL was born. As a result of that evolution, the platform now contains features that can be used to defeat encryption. In this section, we list those features, along with ways to use them securely.
+В дополнение к обеспечению лучшей безопасности мой рекомендуемый пакет  шифров также обеспечивает максимальную производительность. По возможности используйте процессоры, поддерживающие аппаратное ускорение AES. Далее, если вы действительно хотите получить дополнительный прирост производительности (возможно, ненужную для большинства сайтов), рассмотрите возможность использования ключей ECDSA.
 
-4.1 Encrypt Everything
+ 4 Безопасность приложений и HTTP
 
-The fact that encryption is optional is probably one of the biggest security problems today. We see the following problems:
+Протокол HTTP и среда доставки веб-приложений продолжали быстро развиваться после появления SSL. В результате этой эволюции появились функции, которые можно использовать для предотвращения шифрования. В этом разделе мы перечисляем эти функции, а также способы их безопасного использования.
 
-No TLS on sites that need it
+ 4.1 Шифруйте все
 
-Sites that have TLS but that do not enforce it
+Тот факт, что шифрование является дополнительным, вероятно, является одной из самых больших проблем безопасности сегодня. Мы видим следующие проблемы:
 
-Sites that mix TLS and non-TLS content, sometimes even within the same page
+Нет TLS на сайтах, которые в этом нуждаются
 
-Sites with programming errors that subvert TLS
+Существуют сайты с TLS, которые его не испотлзуют
 
-Although many of these problems can be mitigated if you know exactly what you’re doing, the only way to reliably protect web site communication is to enforce encryption throughout—without exception.
+Сайты, которые смешивают содержимое TLS и не-TLS, иногда даже на одной странице
 
-4.2 Eliminate Mixed Content
+Сайты с ошибками программирования, которые дискредитируют TLS
 
-Mixed-content pages are those that are transmitted over TLS but include resources (e.g., JavaScript files, images, CSS files) that are not transmitted over TLS. Such pages are not secure. An active man-in-the-middle (MITM) attacker can piggyback on a single unprotected JavaScript resource, for example, and hijack the entire user session. Even if you follow the advice from the previous section and encrypt your entire web site, you might still end up retrieving some resources unencrypted from third-party web sites.
+Хотя многие из этих проблем можно нивелировать, если вы точно знаете, что вы делаете, единственный способ надежно защитить связь с веб-сайтом - это обеспечить шифрование всех данных без исключений.
 
-4.3 Understand and Acknowledge Third-Party Trust
+ 4.2 Не допускайте появления смешанного контента
 
-Web sites often use third-party services activated via JavaScript code downloaded from another server. A good example of such a service is Google Analytics, which is used on large parts of the Web. Such inclusion of third-party code creates an implicit trust connection that effectively gives the other party full control over your web site. The third party may not be malicious, but large providers of such services are increasingly seen as targets. The reasoning is simple: if a large provider is compromised, the attacker is automatically given access to all the sites that depend on the service.
+Страницы смешанного содержания - это те, которые передаются через TLS, но включают в себя ресурсы (например, файлы JavaScript, изображения, файлы CSS), которые не передаются через TLS. Такие страницы не защищены. Например, активный злоумышленник (MITM) может перехватить один незащищенный ресурс JavaScript и захватывать весь сеанс пользователя. Даже если вы будете следовать рекомендациям предыдущего раздела и будете шифровать весь веб-сайт, вы все равно можете обнаружить некоторые ресурсы, в незашифрованном виде с сторонних веб-сайтов.
 
-If you follow the advice from Section 4.2, at least your third-party links will be encrypted and thus safe from MITM attacks. However, you should go a step further than that: learn what services you use and remove them, replace them with safer alternatives, or accept the risk of their continued use. A new technology called subresource integrity (SRI) could be used to reduce the potential exposure via third-party resources.[3]
+ 4.3 Доверие к сторонним ресурсам
 
-4.4 Secure Cookies
+Веб-сайты часто используют сторонние сервисы, работающие на JavaScript, загруженного с другого сервера. Хорошим примером такой услуги является Google Analytics, которая используется на большинстве сайтов Интернета. Такое включение стороннего кода создает неявное доверительное соединение, которое эффективно дает другой стороне полный контроль над вашим веб-сайтом. Третья сторона не может быть злонамеренной, но крупные поставщики таких услуг все чаще рассматриваются в качестве целей. Простые рассуждения: если крупный поставщик взломан, злоумышленник автоматически получает доступ ко всем сайтам, которые использует сервис.
 
-To be properly secure, a web site requires TLS, but also that all its cookies are explicitly marked as secure when they are created. Failure to secure the cookies makes it possible for an active MITM attacker to tease some information out through clever tricks, even on web sites that are 100% encrypted. For best results, consider adding cryptographic integrity validation or even encryption to your cookies.
+Если вы следуете рекомендациям раздела 4.2, то по крайней мере внешние ресурсы будут зашифрованы и, таким образом, будут защищены от атак MITM. Однако вы должны сделать еще один шаг: узнайте, какие сервисы вы используете и удалите, замените их более безопасными альтернативами или примите риск их дальнейшего использования. Новая технология, называемая целостностью подресурсов (SRI), может быть использована для снижения потенциального воздействия через сторонние ресурсы. [3]
 
-4.5 Secure HTTP Compression
+ 4.4 Защищайте файлы cookie
 
-The 2012 CRIME attack showed that TLS compression can't be implemented securely. The only solution was to disable TLS compression altogether. The following year, two further attack variations followed. TIME and BREACH focused on secrets in HTTP response bodies compressed using HTTP compression. Unlike TLS compression, HTTP compression is a necessity and can't be turned off. Thus, to address these attacks, changes to application code need to be made.[4]
+Для правильной защиты веб-сайт требует TLS, но также требуется чтобы все его файлы cookie были явно помечены как безопасные на этапе создания. Невозможность защитить файлы cookie позволяет активному злоумышленнику MITM получать какую-то информацию с помощью уловок, даже на веб-сайтах, которые на 100% зашифрованы. Для получения наилучших результатов рассмотрите возможность добавления проверки подлинности криптографической целостности или даже шифрования в файлы cookie.
 
-TIME and BREACH attacks are not easy to carry out, but if someone is motivated enough to use them, the impact is roughly equivalent to a successful Cross-Site Request Forgery (CSRF) attack.
+ 4.5 Сжатие TLS
 
-4.6 Deploy HTTP Strict Transport Security
+Атака CRIME 2012 года показала, что сжатие TLS невозможно реализовать надежно. Единственное решение - полностью отключить сжатие TLS. В следующем году последовали еще две атаки. TIME и BREACH основаны на особенностях в ответах сервера, сжатых с использованием HTTP-сжатия. В отличие от сжатия TLS, сжатие HTTP является необходимостью и не может быть отключено. Таким образом, для устранения этих атак необходимо внести изменения в код приложения. [4]
 
-HTTP Strict Transport Security (HSTS) is a safety net for TLS. It was designed to ensure that security remains intact even in the case of configuration problems and implementation errors. To activate HSTS protection, you add a new response header to your web sites. After that, browsers that support HSTS (all modern browsers at this time) enforce it.
+Атаки TIME и BREACH нелегко выполнять, но если кто-то мотивирован настолько, чтобы использовать их, это примерно равносильно успешной атаке Cross-Site Request Forgery (CSRF).
 
-The goal of HSTS is simple: after activation, it does not allow any insecure communication with the web site that uses it. It achieves this goal by automatically converting all plaintext links to secure ones. As a bonus, it also disables click-through certificate warnings. (Certificate warnings are an indicator of an active MITM attack. Studies have shown that most users click through these warnings, so it is in your best interest to never allow them.)
+ 4.6 Развертывание строгой транспортной безопасности HTTP
 
-Adding support for HSTS is the single most important improvement you can make for the TLS security of your web sites. New sites should always be designed with HSTS in mind and the old sites converted to support it wherever possible and as soon as possible. For best security, consider using HSTS preloading,[5] which embeds your HSTS configuration in modern browsers, making even the first connection to your site secure.
+Строгая транспортная безопасность HTTP (HTTP Strict Transport Security, HSTS) - это надстройка безопасности для TLS. Спецификация была разработана и предложена для обеспечения того, что безопасность остается неповрежденной даже в случае проблем конфигурации и ошибок реализации. Чтобы активировать защиту HSTS, вы добавляете новый заголовок ответа на свои веб-сайты. После этого браузеры, которые поддерживают HSTS (все современные браузеры в это время), применяют его.
 
-The following configuration example activates HSTS on the main hostname and all its subdomains for a period of one year, while also allowing preloading:
+Цель HSTS проста: после активации она не позволяет использовать какую-либо небезопасную связь с веб-сайтом, который ее использует. Эта цель достигается путем автоматического преобразования всех незашифрованныех ссылок в безопасные. В качестве бонуса он также отключает предупреждения о подозрительных пееходах. (Предупреждения сертификатов являются индикатором активной атаки MITM. Исследования показали, что большинство пользователей пропускают эти предупреждения, поэтому в ваших интересах никогда не разрешать их.)
+
+Добавление поддержки HSTS - единственное самое важное усовершенствование, которое вы можете сделать для безопасности TLS на ваших веб-сайтах. Новые сайты всегда должны быть настроены с учетом HSTS, а старые адаптированы для ее поддержки, когда это возможно и как можно скорее. Для лучшей безопасности рассмотрите возможность предварительной загрузки HSTS, [5], которая встраивает вашу конфигурацию HSTS в современные браузеры, обеспечивая безопасность даже первого подключения к вашему сайту.
+
+Следующий пример конфигурации активирует HSTS на главном имени хоста и всех его поддоменах в течение одного года, а также включает предварительную загрузку HSTS:
 
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-4.7 Deploy Content Security Policy
+ 4.7. Развертывание политики безопасности контента
 
-Content Security Policy (CSP) is a security mechanism that web sites can use to restrict browser operation. Although initially designed to address Cross-Site Scripting (XSS), CSP is constantly evolving and supports features that are useful for enhancing TLS security. In particular, it can be used to restrict mixed content when it comes to third-party web sites, for which HSTS doesn't help.
+Политика безопасности контента (Content Security Policy, CSP) - это механизм безопасности, который веб-сайты могут использовать для ограничения функций браузера. Несмотря на то, что CSP изначально разрабатывался для решения проблем Cross-Site Scripting (XSS), он постоянно развивается и поддерживает функции, которые полезны для повышения безопасности TLS. В частности, его можно использовать для ограничения смешанного контента, когда речь идет о сторонних веб-сайтах, для которых HSTS не помогает.
 
-To deploy CSP to prevent third-party mixed content, use the following configuration:
+Чтобы развернуть CSP для предотвращения смешанного стороннего содержимого, используйте следующую конфигурацию:
 
 Content-Security-Policy: default-src https: 'unsafe-inline' 'unsafe-eval';
                          connect-src https: wss:
-Note
+Замечание
 
-This is not the best way to deploy CSP. In order to provide an example that doesn't break anything except mixed content, I had to disable some of the default security features. Over time, as you learn more about CSP, you should change your policy to bring them back.
-4.8 Do Not Cache Sensitive Content
+Это не лучший способ развертывания CSP. Чтобы предоставить пример, который не нарушает ничего, кроме смешанного содержимого, мне пришлось отключить некоторые функции безопасности по умолчанию. Со временем, когда вы узнаете больше о CSP, вы должны изменить свою политику, чтобы вернуть их.
 
-All sensitive content must be communicated only to the intended parties and treated accordingly by all devices. Although proxies do not see encrypted traffic and cannot share content among users, the use of cloud-based application delivery platforms is increasing, which is why you need to be very careful when specifying what is public and what is not.
+ 4.8 Не кэшуруйте критичные данные
 
-4.9 Consider Other Threats
+Весь конфиденциальный контент должен передаваться только заинтересованным сторонам и соответствующим образом обрабатываться всеми устройствами. Хотя прокси-серверы не видят зашифрованный трафик и не могут делить контентом между пользователями, использование облачных платформ доставки приложений растет, поэтому вам нужно быть очень осторожными при указании того, что является общедоступным, а что нет.
 
-TLS is designed to address only one aspect of security—confidentiality and integrity of the communication between you and your users—but there are many other threats that you need to deal with. In most cases, that means ensuring that your web site does not have other weaknesses.
+ 4.9. Настройте другие аспекты безопасности
 
-5 Validation
+TLS предназначен для решения только одного аспекта безопасности - конфиденциальности и целостности связи между вами и вашими пользователями, но есть много других уязвимостей, которые вам нужно устранить. В большинстве случаев это означает, что вам необходимо проверить что веб-сайт не имеет других уязвимостей.
 
-With many configuration parameters available for tweaking, it is difficult to know in advance what impact certain changes will have. Further, changes are sometimes made accidentally; software upgrades can introduce changes silently. For that reason, we advise that you use a comprehensive SSL/TLS assessment tool initially to verify your configuration to ensure that you start out secure, and then periodically to ensure that you stay secure. For public web sites, we recommend the free SSL Labs server test.[6]
+5. Проверка
 
-6 Advanced Topics
+Благодаря множеству параметров конфигурации, доступных для настройки, трудно предугадать, какое влияние окажут определенные изменения. Кроме того, иногда изменения происходят случайно; обновления программного обеспечения могут приводить к незаметным изменениям. По этой причине мы рекомендуем сначала использовать комплексный инструмент оценки SSL/TLS, чтобы проверить вашу конфигурацию и убедиться, что в безопасности текущей конфигурации, а затем периодически проверять изменился ли уровень безопасности. Для общедоступных веб-сайтов мы рекомендуем бесплатный тест от SSL Labs. [6]
 
-The following advanced topics are currently outside the scope of our guide. They require a deeper understanding of SSL/TLS and Public Key Infrastructure (PKI), and they are still being debated by experts.
+Дополнительные темы
 
-6.1 Public Key Pinning
+Ниже описаны узкие вопросы, которые в настоящее время выходят за рамки нашего руководства. Они требуют более глубокого понимания SSL/TLS и инфраструктуры открытых ключей (PKI), и они все еще обсуждаются экспертами.
 
-Public key pinning is designed to give web site operators the means to restrict which CAs can issue certificates for their web sites. This feature has been deployed by Google for some time now (hardcoded into their browser, Chrome) and has proven to be very useful in preventing attacks and making the public aware of them. In 2014, Firefox also added support for hardcoded pinning. A standard called Public Key Pinning Extension for HTTP[7] is now available. Public key pinning addresses the biggest weakness of PKI (the fact that any CA can issue a certificate for any web site), but it comes at a cost; deploying requires significant effort and expertise, and creates risk of losing control of your site (if you end up with invalid pinning configuration). You should consider pinning largely only if you're managing a site that might be realistically attacked via a fraudulent certificate.
+ 6.1 Привязка открытого ключа
 
-6.2 DNSSEC and DANE
+Привязка открытого ключа предназначена для предоставления операторам веб-сайтов средств для ограничения того, какие ЦС могут выдавать сертификаты для своих веб-сайтов. Эта функция была недавно развернута Google (жестко зашита в их браузере, Chrome) и оказалась очень полезной для предотвращения атак и информирования общественности о них. В 2014 году Firefox также добавил поддержку жесткой привязки ключей. Теперь доступен стандарт для HTTP под названием Public Key Pinning Extension  [7]. Привязка открытого ключа затрагивает самую большую слабость PKI (тот факт, что любой ЦС может выдавать сертификат для любого веб-сайта), но это увеличивает процент накладных расходов; развертывание требует значительных усилий и опыта, и создает риск потери контроля над вашим сайтом (если вы сохраните неправильную привязку). Привязку стоит рассматривать как компонент защиты только в том случае, если вы управляете сайтом, который может быть подвергнут реальной атаке через мошеннический сертификат.
 
-Domain Name System Security Extensions (DNSSEC) is a set of technologies that add integrity to the domain name system. Today, an active network attacker can easily hijack any DNS request and forge arbitrary responses. With DNSSEC, all responses can be cryptographically tracked back to the DNS root. DNS-based Authentication of Named Entities (DANE) is a separate standard that builds on top of DNSSEC to provide bindings between DNS and TLS. DANE could be used to augment the security of the existing CA-based PKI ecosystem or bypass it altogether.
+ 6.2 DNSSEC и DANE
 
-Even though not everyone agrees that DNSSEC is a good direction for the Internet, support for it continues to improve. Browsers don't yet support either DNSSEC or DANE (preferring similar features provided by HSTS and HPKP instead), but there is some indication that they are starting to be used to improve the security of email delivery.
+Расширения безопасности системы доменных имен (DNSSEC) - это набор технологий, которые добавляют целостность в систему доменных имен. Сегодня активный сетевой атакующий может легко захватить любой запрос DNS и подделать произвольные ответы. С DNSSEC все ответы могут быть криптографически отслежены до корня DNS. DNS-аутентификация именных объектов (DANE) - это отдельный стандарт, который построен поверх DNSSEC для обеспечения привязок между DNS и TLS. DANE может использоваться для повышения безопасности существующей экосистемы PKI на основе ЦС или позволить вообще обходится без нее.
 
-7 Changes
+Несмотря на то, что не все согласны с тем, что DNSSEC является хорошим направлением для Интернета, поддержка его продолжает улучшаться. Браузеры еще не поддерживают ни DNSSEC, ни DANE (предпочитая аналогичные функции, предоставляемые HSTS и HPKP), но есть свидетельства того, что они начинают использоваться для повышения безопасности доставки электронной почты.
 
-The first release of this guide was on 24 February 2012. This section tracks the document changes over time, starting with version 1.3.
-
-Version 1.3 (17 September 2013)
-
-The following changes were made in this version:
-
-Recommend replacing 1024-bit certificates straight away.
-
-Recommend against supporting SSL v3.
-
-Remove the recommendation to use RC4 to mitigate the BEAST attack server-side.
-
-Recommend that RC4 is disabled.
-
-Recommend that 3DES is disabled in the near future.
-
-Warn about the CRIME attack variations (TIME and BREACH).
-
-Recommend supporting forward secrecy.
-
-Add discussion of ECDSA certificates.
-
-Version 1.4 (8 December 2014)
-
-The following changes were made in this version:
-
-Discuss SHA1 deprecation and recommend migrating to the SHA2 family.
-
-Recommend that SSL v3 is disabled and mention the POODLE attack.
-
-Expand Section 3.1 to cover the strength of the DHE and ECDHE key exchanges.
-
-Recommend OCSP Stapling as a performance-improvement measure, promoting it to Section 3.5.
-
-Version 1.5 (8 June 2016)
-
-The following changes were made in this version:
-
-Refreshed the entire document to keep up with the times.
-
-Recommended use of authenticated cipher suites.
-
-Spent more time discussing key exchange strength and the Logjam attack.
-
-Removed the recommendation to disable client-initiated renegotiation. Modern software does this anyway, and it might be impossible or difficult to disable it with something older. At the same time, the DoS vector isn't particularly strong. Overall, I feel it's better to spend available resources fixing something else.
-
-Added a warning about flaky OCSP stapling implementations.
-
-Added mention of subresource integrity enforcement.
-
-Added mention of cookie integrity validation and encryption.
-
-Added mention of HSTS preloading.
-
-Recommended using CSP for better handling of third-party mixed content.
-
-Mentioned FREAK, Logjam, and DROWN attacks.
-
-Removed the section that discussed mitigation of various TLS attacks, which are largely obsolete by now, especially if the advice presented here is followed. Moved discussion of CRIME variants into a new section.
-
-Added a brief discussion of DNSSEC and DANE to the Advanced section.
-
-Acknowledgments
-
-Special thanks to Marsh Ray, Nasko Oskov, Adrian F. Dimcev, and Ryan Hurst for their valuable feedback and help in crafting the initial version of this document. Also thanks to many others who generously share their knowledge of security and cryptography with the world. The guidelines presented here draw on the work of the entire security community.
-
-About SSL Labs
-
-SSL Labs (www.ssllabs.com) is Qualys’s research effort to understand SSL/TLS and PKI as well as to provide tools and documentation to assist with assessment and configuration. Since 2009, when SSL Labs was launched, hundreds of thousands of assessments have been performed using the free online assessment tool. Other projects run by SSL Labs include periodic Internet-wide surveys of TLS configuration and SSL Pulse, a monthly scan of about 150,000 most popular TLS-enabled web sites in the world.
-
-About Qualys
-
-Qualys, Inc. (NASDAQ: QLYS) is a pioneer and leading provider of cloud-based security and compliance solutions with over 9,300 customers in more than 100 countries, including a majority of each of the Forbes Global 100 and Fortune 100. The Qualys Cloud Platform and integrated suite of solutions help organizations simplify security operations and lower the cost of compliance by delivering critical security intelligence on demand and automating the full spectrum of auditing, compliance and protection for IT systems and web applications. Founded in 1999, Qualys has established strategic partnerships with leading managed service providers and consulting organizations including Accenture, BT, Cognizant Technology Solutions, Deutsche Telekom, Fujitsu, HCL, HP Enterprise, IBM, Infosys, NTT, Optiv, SecureWorks, Tata Communications, Verizon and Wipro. The company is also a founding member of the Cloud Security Alliance (CSA). For more information, please visit www.qualys.com.
+## Ссылки
 
 [1] Transport Layer Security (TLS) Parameters (IANA, retrieved 18 March 2016)
 
