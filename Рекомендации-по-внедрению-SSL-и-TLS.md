@@ -46,7 +46,7 @@ SSL/ TLS - обманчиво простая технология. Его лег
 
 **Поддержка** Выберите ЦС, который даст вам хорошую поддержку, если и когда она вам нужна.
 
-> Замечание
+> **Замечание**
 >
 > Для достижения наилучших результатов приобретите свои сертификаты заблаговременно и по крайней мере за одну неделю до их размещения на сервере. Эта практика (1) помогает избежать предупреждений о сертификатах для некоторых пользователей, у которых не правильно установлено время на компьютерах, и (2) помогает избежать сбоев проверки отзыва с помощью ЦС, которым требуется дополнительное время для распространения новых сертификатов как действительных на OCSP серверы. Со временем попробуйте продлить этот период "пересменки" до 1-3 месяцев. Аналогично, не ждите, пока срок действия ваших сертификатов подойдет к концу, чтобы их заменить. Начиная перевыпуск сертификатов ранее на несколько месяцев, можно захватить большее количество людей, чьи часы неверно настроены.
 
@@ -96,24 +96,24 @@ TLS v1.2 должен быть вашим основным протоколом,
 
 Используйте следующую конфигурацию, предназначенную для ключей RSA и ECDSA, в качестве отправной точки:
 
-`TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
-TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
-TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
-TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
-TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
-TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
-TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
-TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA256`
+        TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+        TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+        TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+        TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+        TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+        TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+        TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+        TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+        TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+        TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+        TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+        TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+        TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+        TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
 
 > **Внимание!**
 >
@@ -121,24 +121,24 @@ TLS_DHE_RSA_WITH_AES_256_CBC_SHA256`
 
 В приведенной выше для примера конфигурации используются стандартные имена пакетов TLS. Некоторые платформы используют нестандартные имена; более подробную информацию можно найти в документации для вашей платформы. Например, в OpenSSL будут использоваться следующие имена пакетов:
 
-`ECDHE-ECDSA-AES128-GCM-SHA256
-ECDHE-ECDSA-AES256-GCM-SHA384
-ECDHE-ECDSA-AES128-SHA
-ECDHE-ECDSA-AES256-SHA
-ECDHE-ECDSA-AES128-SHA256
-ECDHE-ECDSA-AES256-SHA384
-ECDHE-RSA-AES128-GCM-SHA256
-ECDHE-RSA-AES256-GCM-SHA384
-ECDHE-RSA-AES128-SHA
-ECDHE-RSA-AES256-SHA
-ECDHE-RSA-AES128-SHA256
-ECDHE-RSA-AES256-SHA384
-DHE-RSA-AES128-GCM-SHA256
-DHE-RSA-AES256-GCM-SHA384
-DHE-RSA-AES128-SHA
-DHE-RSA-AES256-SHA
-DHE-RSA-AES128-SHA256
-DHE-RSA-AES256-SHA256`
+        ECDHE-ECDSA-AES128-GCM-SHA256
+        ECDHE-ECDSA-AES256-GCM-SHA384
+        ECDHE-ECDSA-AES128-SHA
+        ECDHE-ECDSA-AES256-SHA
+        ECDHE-ECDSA-AES128-SHA256
+        ECDHE-ECDSA-AES256-SHA384
+        ECDHE-RSA-AES128-GCM-SHA256
+        ECDHE-RSA-AES256-GCM-SHA384
+        ECDHE-RSA-AES128-SHA
+        ECDHE-RSA-AES256-SHA
+        ECDHE-RSA-AES128-SHA256
+        ECDHE-RSA-AES256-SHA384
+        DHE-RSA-AES128-GCM-SHA256
+        DHE-RSA-AES256-GCM-SHA384
+        DHE-RSA-AES128-SHA
+        DHE-RSA-AES256-SHA
+        DHE-RSA-AES128-SHA256
+        DHE-RSA-AES256-SHA256
 
 ### 2.4. Выбирайте лучший пакет шифрования
 
@@ -273,13 +273,19 @@ TLS предназначен для решения только одного а�
 
 ## Ссылки
 
-[1] Transport Layer Security (TLS) Parameters (IANA, retrieved 18 March 2016)
-[2] Weak Diffie-Hellman and the Logjam Attack (retrieved 16 March 2016)
-[3] Subresource Integrity (Mozilla Developer Network, retrieved 16 March 2016)
-[4] Defending against the BREACH Attack (Qualys Security Labs; 7 August 2013)
-[5] HSTS Preload List (Google developers, retrieved 16 March 2016)
-[6] SSL Labs (retrieved 16 March 2016)
-[7] RFC 7469: Public Key Pinning Extension for HTTP (Evans et al, April 2015)
+   [1] Transport Layer Security (TLS) Parameters (IANA, retrieved 18 March 2016)
+
+   [2] Weak Diffie-Hellman and the Logjam Attack (retrieved 16 March 2016)
+
+   [3] Subresource Integrity (Mozilla Developer Network, retrieved 16 March 2016)
+
+   [4] Defending against the BREACH Attack (Qualys Security Labs; 7 August 2013)
+
+   [5] HSTS Preload List (Google developers, retrieved 16 March 2016)
+
+   [6] SSL Labs (retrieved 16 March 2016)
+
+   [7] RFC 7469: Public Key Pinning Extension for HTTP (Evans et al, April 2015)
 
 ## См. также
 * [[Руководство по оценочному анализу SSL серверов]]
